@@ -1,0 +1,121 @@
+# NeuroArb Sonic (Rust) — Production Configuration
+# All values can be overridden via env vars (loaded from .env)
+
+chain:
+  chain_id: 146
+  # Sonic local node — all three transports
+  ipc_path: "/var/lib/sonic/sonic.ipc"         # IPC (fastest, for simulations)
+  ws_rpc_url: "ws://localhost:18546"                    # WebSocket (for subscriptions)
+  http_rpc_url: "http://localhost:18545"                # HTTP (fallback)
+  block_time_ms: 500                                    # ~0.5s (DAG async)
+  dag_aware: true                                       # Handle out-of-order blocks
+
+executor:
+  contract_address: ""  # or SONIC_FLASH_BOT_ADDRESS
+  wallet_private_key: ""  # Set via SONIC_WALLET_PRIVATE_KEY env var from .env
+  min_profit_usd: "0.003"                                # Min $0.003 — restored: sim overestimates profit 10-100x vs on-chain
+  max_gas_gwei: 200
+  gas_tip_cap_gwei: 3
+  max_slippage_pct: "2.0"
+  phantom_profit_cap_usd: "10000"
+  lst_profit_cap_usd: "0.05"
+  max_hops: 4
+  max_flash_amount_usd: "500000"
+  simulation_before_send: true
+  feem_gas_discount: "0.90"                             # Sonic FeeM 90% refund
+  scan_deadline_ms: 350                                 # 70% of block time — leave 150ms for execution
+  fire_and_forget: true                                 # Don't wait for receipt in hot path
+  pending_tx_timeout_secs: 30
+  pending_tx_poll_ms: 500
+  circuit_breaker_fails: 5                              # Pause after 5 consecutive reverts
+  circuit_breaker_pause_secs: 60
+
+flash:
+  # BEETS Vault (Balancer V2) — 0% flash loan fee (PRIMARY)
+  beets_vault: "0xBA12222222228d8Ba445958a75a0704d566BF2C8"
+  # Aave V3 Pool — 0.05% flash loan fee (BACKUP)
+  aave_v3_pool: "0x5362dBb1e601abF3a4c14c22ffEdA64042E5eAA3"
+
+mempool:
+  enabled: true                                         # Sonic has public mempool
+  rate_limit_ms: 10                                     # Min interval between triggers
+  max_concurrent: 200                                   # Max parallel handlers
+  tx_fetch_timeout_ms: 500                              # Max time to fetch full TX
+  seen_tx_ttl_secs: 10                                  # Dedup TTL
+  cleanup_interval_secs: 120                            # 2-minute cleanup
+
+scanner:
+  scan_batch_size: 200                                  # Multicall3 batch size
+  scan_concurrency: 10                                  # Parallel batches
+  graph_rebuild_interval_blocks: 100                    # Full graph rebuild
+  full_scan_interval_blocks: 50                         # Safety net full reserve scan
+  stale_timeout_secs: 15                                # Block time * 30
+  background_refresh_blocks: 200                        # Price cache full refresh
+  sonic_price_refresh_secs: 30                          # wS price update
+  min_pool_liquidity_usd: "500"                          # Skip pools with < $500 liquidity
+
+blacklist:
+  session_ttl_blocks: 1200                              # Session blacklist expiry (~10 min on Sonic)
+  phantom_threshold_blocks: 3                           # Consecutive same-profit = phantom (fast detection)
+  decay_interval_secs: 300                              # Failure counter decay (5 min)
+  persistent_file: "data/blacklist.json"
+
+gas:
+  base_gas: 80000
+  gas_per_v2_hop: 65000
+  gas_per_v3_hop: 100000
+  gas_per_solidly_hop: 70000
+  gas_per_algebra_hop: 110000
+  gas_limit_base: 500000
+  gas_limit_per_hop: 800000
+  gas_limit_max: 8000000
+
+redis:
+  url: "redis://127.0.0.1:6379/0"
+  key_prefix: "neuroarb:"                               # Same prefix as Go backend
+  flush_interval_ms: 500
+
+clickhouse:
+  url: "http://localhost:8123"
+  database: "neuroarb"
+  username: "default"
+  password: ""                                          # Set via CLICKHOUSE_PASSWORD env var
+
+postgres:
+  host: "localhost"
+  port: 5432
+  user: "neuroarb"
+  password_env: "POSTGRES_PASSWORD"
+  database: "neuroarb"
+  max_connections: 5
+
+api:
+  listen_addr: "0.0.0.0:8082"                          # Port 8082 (Go=8080, AVAX=8081)
+  ws_broadcast_buffer: 1000
+  stats_interval_secs: 5
+
+# Backrunning configuration
+backrun:
+  enabled: true
+  min_victim_amount_usd: "50.0"                        # Skip dust swaps < $50
+  gas_multiplier_pct: 110                              # 110% of victim gas price
+
+# Pool discovery and auto-registration
+discovery:
+  enabled: true
+  bulk_scan_at_startup: true
+  event_listener_enabled: true
+  register_batch_size: 20
+  register_retry_count: 3
+  base_token_filter: true
+  multicall_batch_size: 80
+  cooldown_between_batches_ms: 500
+  graph_rebuild_debounce_ms: 2000
+  min_liquidity_usd: "500"
+
+# Proactive honeypot/tax token detection
+honeypot_check:
+  enabled: true
+  tax_threshold_bps: 500                               # Deactivate tokens with > 5% tax
+  transfer_concurrency: 20                             # Max concurrent simulation calls
+  min_reserve_usd: "100"                               # Only check pools with > $100 reserves

@@ -1,0 +1,40 @@
+{
+  "title": "Live Prices",
+  "subtitle": "Real-time prices across all DEXes and chains",
+
+  "table": {
+    "pair": "Pair",
+    "chain": "Chain",
+    "dex": "DEX",
+    "price": "Price",
+    "liquidity": "Liquidity",
+    "updated": "Updated"
+  },
+
+  "filters": {
+    "allChains": "All Chains",
+    "allDexes": "All DEXes",
+    "search": "Search pairs..."
+  },
+
+  "stats": {
+    "totalPairs": "Total Pairs",
+    "totalLiquidity": "Total Liquidity",
+    "activeDexes": "Active DEXes"
+  },
+
+  "empty": {
+    "title": "No prices available",
+    "description": "Price data will appear here once the system starts fetching from DEXes"
+  },
+
+  "dexes": {
+    "stonfi": "STON.fi",
+    "dedust": "DeDust",
+    "pancakeswap": "PancakeSwap",
+    "biswap": "Biswap",
+    "uniswap": "Uniswap",
+    "sushiswap": "SushiSwap",
+    "camelot": "Camelot"
+  }
+}

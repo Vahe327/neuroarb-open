@@ -1,0 +1,54 @@
+{
+  "title": "Dashboard",
+  "welcome": "Welcome back",
+
+  "stats": {
+    "totalBalance": "Total Balance",
+    "todayPnL": "Today's P&L",
+    "winRate": "Win Rate",
+    "tradesToday": "Trades Today",
+    "activeOpportunities": "Active Opportunities",
+    "avgProfit": "Avg Profit"
+  },
+
+  "charts": {
+    "pnlChart": "P&L Chart",
+    "equityCurve": "Equity Curve",
+    "chainDistribution": "Chain Distribution",
+    "period": {
+      "day": "24H",
+      "week": "7D",
+      "month": "30D",
+      "year": "1Y",
+      "all": "All"
+    }
+  },
+
+  "recentTrades": {
+    "title": "Recent Trades",
+    "noTrades": "No trades yet",
+    "viewAll": "View All Trades"
+  },
+
+  "activeOpportunities": {
+    "title": "Active Opportunities",
+    "noOpportunities": "No opportunities at the moment",
+    "live": "LIVE"
+  },
+
+  "systemStatus": {
+    "title": "System Status",
+    "uptime": "Uptime",
+    "lastTrade": "Last Trade",
+    "mode": "Mode",
+    "auto": "Auto Trading",
+    "manual": "Manual",
+    "dryRun": "Dry Run"
+  },
+
+  "chainBalances": {
+    "title": "Chain Balances",
+    "totalBalance": "Total",
+    "chains": "Chains"
+  }
+}

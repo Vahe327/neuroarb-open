@@ -1,0 +1,21 @@
+[Unit]
+Description=NeuroArb Brain ML (Python gRPC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/neuroarb
+ExecStart=/opt/neuroarb/brain_ml/venv/bin/python -m brain_ml.brain_core
+Restart=always
+RestartSec=5
+
+EnvironmentFile=/opt/neuroarb/.env
+
+StandardOutput=append:/opt/neuroarb/logs/brain_ml.log
+StandardError=append:/opt/neuroarb/logs/brain_ml.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+{
+  "title": "Цены в реальном времени",
+  "subtitle": "Актуальные цены со всех DEX и сетей",
+
+  "table": {
+    "pair": "Пара",
+    "chain": "Сеть",
+    "dex": "DEX",
+    "price": "Цена",
+    "liquidity": "Ликвидность",
+    "updated": "Обновлено"
+  },
+
+  "filters": {
+    "allChains": "Все сети",
+    "allDexes": "Все DEX",
+    "search": "Поиск пар..."
+  },
+
+  "stats": {
+    "totalPairs": "Всего пар",
+    "totalLiquidity": "Общая ликвидность",
+    "activeDexes": "Активных DEX"
+  },
+
+  "empty": {
+    "title": "Нет данных о ценах",
+    "description": "Данные о ценах появятся здесь когда система начнёт получать данные с DEX"
+  },
+
+  "dexes": {
+    "stonfi": "STON.fi",
+    "dedust": "DeDust",
+    "pancakeswap": "PancakeSwap",
+    "biswap": "Biswap",
+    "uniswap": "Uniswap",
+    "sushiswap": "SushiSwap",
+    "camelot": "Camelot"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Execution Monitor",
+  "subtitle": "Real-time pipeline data",
+  "ago": "{{seconds}}s ago",
+  "noData": "No data",
+  "tabs": {
+    "all": "All Chains",
+    "bsc": "BSC",
+    "avalanche": "AVALANCHE",
+    "sonic": "SONIC"
+  },
+  "waiting": "Waiting for execution monitor data...",
+  "waitingSub": "Data updates every 2 seconds via WebSocket",
+  "chainInactive": {
+    "bsc": "BSC executor not active",
+    "avalanche": "Avalanche executor not active",
+    "sonic": "Sonic executor not active"
+  },
+  "chain": {
+    "block": "Block #{{num}}"
+  },
+  "statsCards": {
+    "scans": "Scans",
+    "msLast": "{{ms}}ms last",
+    "opportunities": "Opportunities",
+    "executed": "{{count}} executed",
+    "reverts": "Reverts",
+    "revertRate": "{{rate}}% rate",
+    "noExecutions": "no executions",
+    "cycleTime": "Cycle Time",
+    "scanRoute": "scan:{{scan}} route:{{route}}",
+    "noTimingData": "no timing data"
+  },
+  "mempool": {
+    "title": "Mempool",
+    "pending": "Pending",
+    "scanned": "Scanned",
+    "matched": "Matched",
+    "matchRate": "Match Rate"
+  },
+  "blacklist": {
+    "title": "Blacklist",
+    "temp": "Temp",
+    "permanent": "Permanent",
+    "poolsOff": "Pools Off"
+  },
+  "timeline": {
+    "title": "Event Timeline",
+    "events": "{{count}} events",
+    "noEvents": "No events yet",
+    "labels": {
+      "opp_found": "OPP",
+      "sim_pass": "SIM OK",
+      "sim_fail": "SIM FAIL",
+      "exec_revert": "REVERT",
+      "blacklisted": "BLOCKED",
+      "tx_sent": "TX SENT"
+    }
+  },
+  "timing": {
+    "title": "Pipeline Timing",
+    "msTotal": "{{ms}}ms total",
+    "noData": "No timing data",
+    "scan": "Scan",
+    "route": "Route",
+    "sim": "Sim",
+    "exec": "Exec",
+    "total": "Total"
+  },
+  "graph": {
+    "title": "Graph Health",
+    "routes": "Routes",
+    "poolsActiveTotal": "Pools (active/total)",
+    "passedEvaluation": "Passed evaluation",
+    "rejected": "Rejected"
+  }
+}

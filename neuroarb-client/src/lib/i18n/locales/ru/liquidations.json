@@ -1,0 +1,75 @@
+{
+  "title": "Ликвидации",
+  "subtitle": "Мониторинг ликвидаций лендинг-протоколов в реальном времени",
+  "circuitBreakerOpen": "Автоматический выключатель активен",
+  "stats": {
+    "totalScans": "Всего сканов",
+    "detected": "Обнаружено",
+    "executed": "Исполнено",
+    "reverts": "Откаты",
+    "totalProfit": "Общая прибыль",
+    "queue": "Очередь"
+  },
+  "chainStatus": {
+    "title": "Статус сетей",
+    "cbOpen": "CB ОТКЛ",
+    "borrowersTracked": "заёмщиков отслеживается"
+  },
+  "liveFeed": {
+    "title": "Лента событий",
+    "events": "{{count}} событий",
+    "waiting": "Ожидание событий ликвидации...",
+    "clear": "Очистить"
+  },
+  "status": {
+    "queued": "В ОЧЕРЕДИ",
+    "not_profitable": "НИЗКАЯ ПРИБЫЛЬ",
+    "eval_error": "ОШИБКА ОЦЕНКИ",
+    "no_flash": "НЕТ FLASH",
+    "no_collateral": "НЕТ ЗАЛОГА",
+    "no_route": "НЕТ МАРШРУТА",
+    "sizing_fail": "ОШИБКА РАЗМЕРА",
+    "opp": "ВОЗМ.",
+    "success": "УСПЕШНО",
+    "revert": "ОТКАТ",
+    "withdraw": "ВЫВОД",
+    "reverted": "откат"
+  },
+  "history": {
+    "title": "История исполнений",
+    "total": "{{count}} всего",
+    "time": "Время",
+    "chain": "Сеть",
+    "protocol": "Протокол",
+    "borrower": "Заёмщик",
+    "expected": "Ожидаемое",
+    "actual": "Фактическое",
+    "gas": "Газ",
+    "status": "Статус",
+    "tx": "TX",
+    "noExecutions": "Исполнений пока нет",
+    "ok": "ОК",
+    "fail": "ОШИБКА"
+  },
+  "summary": {
+    "title": "Итоги сессии",
+    "profit": "Прибыль (сессия)",
+    "winRate": "Доля успеха",
+    "success": "Успешно",
+    "failed": "Ошибки"
+  },
+  "borrowers": {
+    "title": "Позиции заёмщиков",
+    "count": "{{count}} заёмщиков",
+    "scanned": "отсканировано",
+    "active": "активных",
+    "none": "Нет данных о заёмщиках",
+    "debt": "Долг",
+    "coll": "Залог",
+    "shortfall": "Дефицит",
+    "buffer": "Запас",
+    "hf": "HF",
+    "showDust": "Показать пустые позиции",
+    "hideDust": "Скрыть пустые позиции"
+  }
+}

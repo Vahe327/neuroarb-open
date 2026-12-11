@@ -1,0 +1,130 @@
+{
+  "title": "Sonic",
+  "subtitle": "Real-time arbitrage pipeline on Sonic chain",
+
+  "connection": {
+    "connected": "Connected to Sonic bot",
+    "disconnected": "Disconnected from Sonic bot",
+    "reconnecting": "Reconnecting...",
+    "reconnect": "Reconnect"
+  },
+
+  "status": {
+    "title": "Bot Status",
+    "running": "Running",
+    "paused": "Paused",
+    "stopped": "Stopped",
+    "wallet": "Wallet",
+    "balanceS": "S Balance",
+    "balanceWS": "wS Balance",
+    "pools": "Pools",
+    "tokens": "Tokens",
+    "uptime": "Uptime",
+    "version": "Version"
+  },
+
+  "pipeline": {
+    "title": "Pipeline",
+    "cycleTime": "Cycle Time",
+    "poolsScanned": "Pools Scanned",
+    "candidatesFound": "Candidates Found",
+    "candidatesFiltered": "Filtered",
+    "candidatesSimulated": "Simulated",
+    "executionsSent": "TXs Sent",
+    "executionsSuccess": "Successful",
+    "executionsFailed": "Failed",
+    "totalProfit": "Total Profit",
+    "totalGas": "Total Gas",
+    "successRate": "Success Rate",
+    "scan": "Scan",
+    "filter": "Filter",
+    "simulate": "Simulate",
+    "execute": "Execute"
+  },
+
+  "opportunities": {
+    "title": "Opportunities",
+    "route": "Route",
+    "simProfit": "Sim Profit",
+    "realProfit": "Real Profit",
+    "gas": "Gas",
+    "status": "Status",
+    "reason": "Reason",
+    "found": "Found",
+    "filtered": "Filtered",
+    "simulated": "Simulated",
+    "sent": "Sent",
+    "success": "Success",
+    "reverted": "Reverted",
+    "phantom": "Phantom",
+    "noOpportunities": "No opportunities yet"
+  },
+
+  "executions": {
+    "title": "Executions",
+    "txHash": "TX Hash",
+    "profit": "Profit",
+    "gas": "Gas",
+    "block": "Block",
+    "status": "Status",
+    "noExecutions": "No executions yet"
+  },
+
+  "mempool": {
+    "title": "Mempool",
+    "txHash": "TX Hash",
+    "from": "From",
+    "to": "To",
+    "method": "Method",
+    "token": "Token",
+    "amount": "Amount",
+    "dex": "DEX",
+    "noEvents": "No mempool events"
+  },
+
+  "pools": {
+    "title": "Pool Updates",
+    "pool": "Pool",
+    "dex": "DEX",
+    "reserves": "Reserves",
+    "price": "Price",
+    "type": "Type",
+    "v2": "V2",
+    "v3": "V3/CL",
+    "solidly": "Solidly",
+    "algebra": "Algebra"
+  },
+
+  "events": {
+    "title": "On-Chain Events",
+    "subtitle": "Real-time Sync, Swap, Mint, Burn events from all pools",
+    "event": "Event",
+    "pool": "Pool",
+    "block": "Block",
+    "details": "Details",
+    "total": "Total Events",
+    "rate": "Events/sec",
+    "pause": "Pause",
+    "resume": "Resume",
+    "sync": "Sync",
+    "v3swap": "V3 Swap",
+    "mint": "Mint",
+    "burn": "Burn",
+    "deposit": "wS Deposit",
+    "withdrawal": "wS Withdrawal",
+    "reserve0": "Reserve 0",
+    "reserve1": "Reserve 1",
+    "liquidity": "Liquidity",
+    "tick": "Tick",
+    "amount": "Amount",
+    "noEvents": "Waiting for events..."
+  },
+
+  "tabs": {
+    "overview": "Overview",
+    "opportunities": "Opportunities",
+    "executions": "Executions",
+    "mempool": "Mempool",
+    "events": "Events"
+  }
+}

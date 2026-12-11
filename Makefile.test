@@ -1,0 +1,34 @@
+# NeuroArb Test Suite
+# Usage: make -f Makefile.test <target>
+
+# Go unit tests (fast, no RPC)
+test-unit:
+	go test ./internal/executor/... -v -count=1
+
+test-unit-race:
+	go test -race ./internal/executor/... -count=1
+
+# Specific test groups
+test-arb:
+	go test ./internal/executor/... -run "TestSimulateV2|TestSimRouteForward|TestSafetyMargins|TestRouteFailCooldown|TestIsBaseToken|TestEstimateBSC|TestIsStablecoin" -v -count=1
+
+test-flash:
+	go test ./internal/executor/... -run "TestFlashLoan|TestSelectBest|TestBSCFlash" -v -count=1
+
+test-liq:
+	go test ./internal/executor/... -run "TestSimV2AmountOut|TestSimV3AmountOut|TestLiqFactories|TestLiqProtocol|TestLendingProtocol|TestMinProfit|TestDexFeeBps|TestCanonical|TestLiqProtocolConstants" -v -count=1
+
+# Foundry fork tests
+test-sonic-fork:
+	cd Contrackt/evm/foundry-test && forge test --fork-url http://127.0.0.1:18545 --match-contract SonicLiquidation -vvv
+
+test-avax-fork:
+	cd Contrackt/evm/foundry-test && forge test --fork-url https://api.avax.network/ext/bc/C/rpc --match-contract AvalancheLiquidation -vvv
+
+test-bsc-fork:
+	cd Contrackt/evm/foundry-test && forge test --fork-url https://bsc-dataseed1.binance.org --match-contract BSCArbitrage -vvv
+
+# All tests
+test-all: test-unit test-unit-race
+
+.PHONY: test-unit test-unit-race test-arb test-flash test-liq test-sonic-fork test-avax-fork test-bsc-fork test-all

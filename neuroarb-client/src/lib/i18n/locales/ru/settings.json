@@ -1,0 +1,124 @@
+{
+  "title": "Настройки",
+  "subtitle": "Настройки торговли",
+
+  "sections": {
+    "trading": "Торговля",
+    "risk": "Риск-менеджмент",
+    "security": "Безопасность",
+    "ai": "Настройки AI",
+    "notifications": "Уведомления",
+    "tokens": "Списки токенов",
+    "api": "API ключи"
+  },
+
+  "trading": {
+    "title": "Настройки торговли",
+    "mode": "Режим торговли",
+    "modes": {
+      "auto": "Авто-торговля",
+      "alert": "Только уведомления",
+      "dryRun": "Симуляция"
+    },
+    "modeDescriptions": {
+      "auto": "Система автоматически исполняет прибыльные сделки",
+      "alert": "Вы получаете уведомления, но сделки не исполняются",
+      "dryRun": "Симуляция сделок без реального исполнения"
+    },
+    "minSpread": "Минимальный спред (%)",
+    "minLiquidity": "Минимальная ликвидность ($)",
+    "minLiquidityDesc": "Минимальная ликвидность пула для арбитража",
+    "maxSlippage": "Максимальное проскальзывание (%)",
+    "minProfit": "Минимальная прибыль ($)",
+    "minProfitDesc": "Минимальная прибыль для показа возможности",
+    "gasMultiplier": "Множитель газа",
+    "baseAsset": "Базовый актив",
+    "enableTriangular": "Треугольный арбитраж",
+    "enableNewTokens": "Разрешить новые токены"
+  },
+
+  "risk": {
+    "title": "Риск-менеджмент",
+    "maxTradeUsd": "Макс. сумма сделки ($)",
+    "maxTradePercent": "Макс. сделка (% от баланса)",
+    "dailyLossLimit": "Дневной лимит потерь ($)",
+    "maxConsecutiveLosses": "Макс. убытков подряд",
+    "cooldownAfterLoss": "Пауза после убытка (сек)",
+    "description": "Эти настройки защитят ваш капитал от чрезмерных потерь",
+    "stopLoss": "Стоп-лосс",
+    "takeProfit": "Тейк-профит",
+    "closeAt": "Закрыть при"
+  },
+
+  "security": {
+    "title": "Безопасность",
+    "honeypotCheck": "Проверка на Honeypot",
+    "honeypotDescription": "Сканировать токены на потенциальные скамы",
+    "minSafetyScore": "Минимальный рейтинг безопасности",
+    "simulationRequired": "Обязательная симуляция",
+    "simulationDescription": "Симулировать каждую сделку перед исполнением",
+    "whitelistOnly": "Только Whitelist",
+    "whitelistDescription": "Торговать только токенами из белого списка",
+    "twoFa": "Двухфакторная аутентификация",
+    "createKey": "Создать ключ",
+    "primaryApiKey": "Основной API ключ",
+    "active": "Активен"
+  },
+
+  "ai": {
+    "title": "Настройки AI",
+    "mode": "Режим AI",
+    "modes": {
+      "conservative": "Консервативный",
+      "moderate": "Умеренный",
+      "aggressive": "Агрессивный"
+    },
+    "modeDescriptions": {
+      "conservative": "Меньше риска, меньше сделок, выше требования",
+      "moderate": "Баланс между риском и возможностями",
+      "aggressive": "Выше толерантность к риску, больше сделок"
+    },
+    "confidenceThreshold": "Порог уверенности",
+    "features": "Функции AI",
+    "marketSentiment": "Настроение рынка",
+    "pricePrediction": "Прогноз цен",
+    "riskAnalysis": "Анализ рисков"
+  },
+
+  "notifications": {
+    "title": "Уведомления",
+    "telegram": "Telegram уведомления",
+    "telegramDescription": "Получать уведомления через Telegram бота",
+    "telegramChatIdPlaceholder": "Telegram Chat ID",
+    "email": "Email уведомления",
+    "notifyOnTrade": "Уведомлять о каждой сделке",
+    "notifyOnProfit": "Уведомлять о прибыли",
+    "notifyOnLoss": "Уведомлять об убытках",
+    "notifyOnError": "Уведомлять об ошибках",
+    "minProfitToNotify": "Мин. прибыль для уведомления ($)",
+    "dailyReport": "Ежедневный отчёт",
+    "dailyReportTime": "Время отчёта"
+  },
+
+  "tokens": {
+    "whitelist": {
+      "title": "Белый список",
+      "description": "Токены которым вы доверяете",
+      "add": "Добавить токен",
+      "empty": "Список пуст"
+    },
+    "blacklist": {
+      "title": "Чёрный список",
+      "description": "Токены которых следует избегать",
+      "add": "Добавить токен",
+      "empty": "Список пуст"
+    }
+  },
+
+  "save": "Сохранить",
+  "saved": "Настройки сохранены",
+  "reset": "Сбросить",
+  "resetConfirm": "Вы уверены что хотите сбросить все настройки?",
+  "usingDefaults": "Используются настройки по умолчанию",
+  "usingDefaultsDesc": "Не удалось загрузить настройки с сервера. Изменения будут сохранены локально."
+}

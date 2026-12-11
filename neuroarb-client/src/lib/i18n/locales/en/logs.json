@@ -1,0 +1,29 @@
+{
+  "title": "System Logs",
+  "subtitle": "Real-time log streaming from NeuroArb backend",
+  "streaming": "Streaming",
+  "connecting": "Connecting...",
+  "lines": "lines",
+  "noLogs": "No log entries yet. Waiting for data...",
+
+  "levels": {
+    "debug": "Debug",
+    "info": "Info",
+    "warn": "Warn",
+    "error": "Error"
+  },
+
+  "stats": {
+    "total": "Total Logs",
+    "errors": "Errors",
+    "warnings": "Warnings",
+    "opportunities": "Opportunities",
+    "trades": "Trades",
+    "failures": "Failures"
+  },
+
+  "searchPlaceholder": "Search logs...",
+  "autoScrollOn": "Auto-scroll enabled",
+  "autoScrollOff": "Auto-scroll paused",
+  "clearLogs": "Clear logs"
+}

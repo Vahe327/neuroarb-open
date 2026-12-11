@@ -1,0 +1,29 @@
+[Unit]
+Description=NeuroArb MEV Arbitrage Bot
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/neuroarb
+ExecStart=/opt/neuroarb/neuroarb -config configs/config.yaml
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+# Environment
+EnvironmentFile=/opt/neuroarb/.env
+
+# Limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Logging
+StandardOutput=append:/opt/neuroarb/logs/neuroarb.log
+StandardError=append:/opt/neuroarb/logs/neuroarb.log
+
+[Install]
+WantedBy=multi-user.target

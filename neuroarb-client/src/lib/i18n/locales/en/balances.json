@@ -1,0 +1,54 @@
+{
+  "title": "Balances",
+  "subtitle": "Wallet balances across all chains",
+
+  "total": "Total Balance",
+  "totalValue": "Total Value",
+  "available": "Available",
+  "inTrades": "In Trades",
+  "tokenBalances": "Token balances",
+
+  "chain": {
+    "balance": "Balance",
+    "tokens": "Tokens",
+    "gasBalance": "Gas Balance",
+    "lowGas": "Low gas warning",
+    "wallet": "Wallet",
+    "gas": "Gas",
+    "native": "Native",
+    "total": "total",
+    "more": "more tokens",
+    "noTokens": "No tokens in this wallet",
+    "noWallet": "Wallet not connected",
+    "addWallet": "Add wallet in settings",
+    "invalidChain": "Invalid chain",
+    "invalidChainDesc": "The specified chain does not exist",
+    "failedToLoad": "Failed to load balance",
+    "failedToLoadDesc": "Unable to fetch balance data"
+  },
+
+  "token": {
+    "token": "Token",
+    "balance": "Balance",
+    "value": "Value",
+    "price": "Price",
+    "change24h": "24h Change"
+  },
+
+  "actions": {
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "copy": "Copy Address",
+    "explorer": "View in Explorer"
+  },
+
+  "history": {
+    "title": "Balance History",
+    "period": "Period"
+  },
+
+  "empty": {
+    "title": "No tokens",
+    "description": "Deposit tokens to start trading"
+  }
+}

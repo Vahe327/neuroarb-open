@@ -1,0 +1,53 @@
+{
+  "title": "Аналитика",
+  "subtitle": "Метрики и статистика",
+
+  "overview": {
+    "title": "Обзор",
+    "totalPnL": "Общий P&L",
+    "totalTrades": "Всего сделок",
+    "winRate": "Винрейт",
+    "avgProfit": "Средний профит",
+    "bestDay": "Лучший день",
+    "worstDay": "Худший день",
+    "profitFactor": "Профит-фактор"
+  },
+
+  "charts": {
+    "pnlOverTime": "P&L по времени",
+    "tradesByChain": "Сделки по сетям",
+    "profitByToken": "Профит по токенам",
+    "winRateByDay": "Винрейт по дням",
+    "volumeOverTime": "Объём по времени",
+    "hourlyActivity": "Активность по часам"
+  },
+
+  "breakdown": {
+    "byChain": "По сетям",
+    "byToken": "По токенам",
+    "byType": "По типам сделок",
+    "byDex": "По DEX"
+  },
+
+  "metrics": {
+    "sharpeRatio": "Коэф. Шарпа",
+    "maxDrawdown": "Макс. просадка",
+    "avgHoldTime": "Среднее время исп.",
+    "successRate": "Успешность"
+  },
+
+  "period": {
+    "today": "Сегодня",
+    "week": "Эта неделя",
+    "month": "Этот месяц",
+    "year": "Этот год",
+    "all": "Всё время",
+    "custom": "Свой период"
+  },
+
+  "export": {
+    "title": "Экспорт",
+    "csv": "Экспорт CSV",
+    "pdf": "Экспорт PDF"
+  }
+}

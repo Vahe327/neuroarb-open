@@ -1,0 +1,146 @@
+{
+  "title": "Кошельки",
+  "subtitle": "Управление кошельками во всех блокчейнах",
+
+  "overview": {
+    "title": "Обзор кошельков",
+    "totalBalance": "Общий баланс",
+    "walletsCreated": "Кошельков создано",
+    "chains": "Сети"
+  },
+
+  "create": {
+    "title": "Создать кошелёк",
+    "description": "Сгенерировать новый кошелёк для выбранного блокчейна",
+    "selectChain": "Выберите блокчейн",
+    "button": "Создать кошелёк",
+    "creating": "Создание...",
+    "success": "Кошелёк успешно создан",
+    "alreadyExists": "Кошелёк уже существует для этой сети",
+    "saveKeyWarning": "Сохраните приватный ключ!",
+    "saveKeyDescription": "Это единственный раз когда вы видите ключ. Без него невозможно восстановить доступ к кошельку.",
+    "privateKey": "Приватный ключ",
+    "keyCopied": "Ключ скопирован",
+    "keyDismiss": "Я сохранил ключ"
+  },
+
+  "import": {
+    "title": "Импорт кошелька",
+    "description": "Импортировать существующий кошелёк по приватному ключу",
+    "privateKey": "Приватный ключ",
+    "privateKeyPlaceholder": "Введите приватный ключ",
+    "button": "Импортировать",
+    "importing": "Импорт...",
+    "success": "Кошелёк успешно импортирован",
+    "warning": "Никогда не делитесь приватным ключом. Он шифруется и хранится локально."
+  },
+
+  "deposit": {
+    "title": "Пополнение",
+    "description": "Отправьте токены на этот адрес для пополнения",
+    "address": "Адрес для пополнения",
+    "qrCode": "Сканировать QR-код",
+    "copied": "Адрес скопирован!",
+    "copyAddress": "Скопировать адрес",
+    "selectChain": "Выберите сеть для пополнения",
+    "noWallet": "Сначала создайте кошелёк, чтобы получить адрес",
+    "warning": "Отправляйте только токены сети {{chain}} на этот адрес. Отправка токенов из других сетей может привести к безвозвратной потере."
+  },
+
+  "withdraw": {
+    "title": "Вывод",
+    "description": "Отправить токены с кошелька на внешний адрес",
+    "token": "Токен",
+    "selectToken": "Выберите токен",
+    "amount": "Сумма",
+    "amountPlaceholder": "0.00",
+    "maxAmount": "Макс",
+    "toAddress": "Адрес получателя",
+    "toAddressPlaceholder": "Введите адрес получателя",
+    "selectChain": "Выберите сеть",
+    "button": "Отправить",
+    "sending": "Отправка...",
+    "success": "Вывод успешно отправлен",
+    "txHash": "Хэш транзакции",
+    "availableBalance": "Доступно: {{balance}} {{symbol}}",
+    "insufficientBalance": "Недостаточный баланс",
+    "invalidAddress": "Некорректный адрес"
+  },
+
+  "wallet": {
+    "address": "Адрес",
+    "balance": "Баланс",
+    "chain": "Сеть",
+    "created": "Создан",
+    "notCreated": "Не создан",
+    "status": "Статус",
+    "active": "Активен",
+    "viewExplorer": "Смотреть в обозревателе"
+  },
+
+  "chain": {
+    "ton": "TON",
+    "solana": "Solana",
+    "ethereum": "Ethereum",
+    "bsc": "BNB Chain",
+    "polygon": "Polygon",
+    "avalanche": "Avalanche",
+    "fantom": "Fantom",
+    "sonic": "Sonic",
+    "gnosis": "Gnosis",
+    "celo": "Celo",
+    "flare": "Flare",
+    "kaia": "Kaia",
+    "arbitrum": "Arbitrum",
+    "arbitrum_nova": "Arbitrum Nova",
+    "optimism": "Optimism",
+    "base": "Base",
+    "blast": "Blast",
+    "mantle": "Mantle",
+    "mode": "Mode",
+    "zora": "Zora",
+    "worldchain": "World Chain",
+    "fraxtal": "Fraxtal",
+    "ink": "Ink",
+    "lisk": "Lisk",
+    "soneium": "Soneium",
+    "unichain": "Unichain",
+    "cyber": "Cyber",
+    "redstone": "Redstone",
+    "zksync": "zkSync Era",
+    "linea": "Linea",
+    "scroll": "Scroll",
+    "polygon_zkevm": "Polygon zkEVM",
+    "abstract": "Abstract",
+    "immutable_zkevm": "Immutable zkEVM",
+    "morph": "Morph",
+    "gravity": "Gravity",
+    "hemi": "Hemi",
+    "xai": "Xai",
+    "b3": "B3",
+    "sei": "Sei",
+    "peaq": "Peaq"
+  },
+
+  "tabs": {
+    "overview": "Обзор",
+    "deposit": "Пополнение",
+    "withdraw": "Вывод",
+    "create": "Создание / Импорт"
+  },
+
+  "empty": {
+    "title": "Нет кошельков",
+    "description": "Создайте или импортируйте кошелёк для начала работы"
+  },
+
+  "history": {
+    "title": "Последние выводы",
+    "noHistory": "Нет истории выводов",
+    "token": "Токен",
+    "amount": "Сумма",
+    "to": "Кому",
+    "txHash": "Хэш транзакции",
+    "status": "Статус"
+  }
+}

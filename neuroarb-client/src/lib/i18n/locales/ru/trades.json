@@ -1,0 +1,103 @@
+{
+  "title": "Сделки",
+  "subtitle": "История торговли и результаты",
+
+  "table": {
+    "time": "Время",
+    "pair": "Пара",
+    "type": "Тип",
+    "chain": "Сеть",
+    "dex": "DEX",
+    "amountIn": "Вход",
+    "amountOut": "Выход",
+    "profit": "Профит",
+    "gas": "Газ",
+    "status": "Статус",
+    "txHash": "TX Hash"
+  },
+
+  "types": {
+    "direct": "Прямой",
+    "triangular": "Треугольный",
+    "multiHop": "Мульти-хоп"
+  },
+
+  "statuses": {
+    "pending": "В обработке",
+    "success": "Успешно",
+    "failed": "Неудача",
+    "reverted": "Отменено"
+  },
+
+  "filters": {
+    "allChains": "Все сети",
+    "allStatuses": "Все статусы",
+    "allTypes": "Все типы",
+    "dateRange": "Период"
+  },
+
+  "stats": {
+    "totalTrades": "Всего сделок",
+    "profitable": "Прибыльных",
+    "totalProfit": "Общий профит",
+    "totalVolume": "Общий объём",
+    "avgProfit": "Средний профит",
+    "winRate": "Винрейт"
+  },
+
+  "details": {
+    "title": "Детали сделки",
+    "execution": "Исполнение",
+    "executionTime": "Время исполнения",
+    "slippage": "Проскальзывание",
+    "expected": "Ожидалось",
+    "received": "Получено",
+    "aiConfidence": "Уверенность AI",
+    "aiAnalysis": "AI Анализ",
+    "riskScore": "Оценка риска",
+    "viewOnExplorer": "Открыть в Explorer",
+    "profitLoss": "Профит/Убыток",
+    "netProfit": "Чистый профит",
+    "gasCost": "Стоимость газа",
+    "time": "Время",
+    "transaction": "Транзакция",
+    "error": "Ошибка",
+    "notFound": "Сделка не найдена",
+    "notFoundDesc": "Указанная сделка не найдена"
+  },
+
+  "empty": {
+    "title": "Нет сделок",
+    "description": "Сделки появятся здесь когда система начнёт торговать"
+  },
+
+  "execStats": {
+    "title": "Статистика исполнения",
+    "processed": "Обработано",
+    "executed": "Исполнено",
+    "skipped": "Пропущено",
+    "successRate": "Успешность",
+    "reverts": "Реверты",
+    "profit": "Профит",
+    "gasPerDay": "Газ/день"
+  },
+
+  "liveSection": {
+    "title": "Сделки в реальном времени",
+    "noLiveTrades": "Нет активных сделок",
+    "details": "Детали",
+    "amountIn": "Вход",
+    "amountOut": "Выход",
+    "slippage": "Проскальзывание",
+    "gas": "Газ",
+    "execTime": "Время исполнения",
+    "aiConfidence": "Уверенность AI",
+    "txHash": "TX Hash"
+  },
+
+  "mode": {
+    "auto": "Авто",
+    "dryRun": "Тест",
+    "alert": "Алерт"
+  }
+}

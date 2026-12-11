@@ -1,0 +1,341 @@
+
+# RPC PROVIDERS
+provider:
+  quicknode:
+    rps: 25
+    burst: 50
+  alchemy:
+    rps: 15
+    burst: 30
+  getblock:
+    rps: 10
+    burst: 20
+  chainstack:
+    rps: 10
+    burst: 20
+  public:
+    rps: 5
+    burst: 10
+  max_consecutive_errors: 5
+  health_recovery_interval: 30s
+
+# RPC POOL
+rpc_pool:
+  health_check_interval: 15s
+  connection_timeout: 10s
+  health_check_timeout: 5s
+
+# SCANNER — EVM
+scanner:
+  evm:
+    batch_size: 200
+    worker_count: 20
+    batch_delay_ms: 10
+    multicall_batch_size: 200
+    local_node_unlimited: true
+    rpc_call_timeout: 10s
+
+    block_skip:
+      arbitrum: 20
+      polygon: 3         # ~2s blocks
+      optimism: 3
+      base: 3
+      bsc: 5             # ~3s blocks
+      scroll: 2
+      linea: 2
+      mantle: 2
+      blast: 2
+      avalanche: 1
+      default: 2
+
+  polling:
+    interval: 5s
+    ws_retry_after: 60s
+    batch_size: 500
+
+  discovery:
+    max_pools: 200000
+    max_targets: 500000
+    max_pairs_per_dex: 50000
+    max_pools_per_dex: 0
+    min_liquidity_usd: 500
+    semaphore: 10
+    max_decimals_cache: 50000
+    interval: 5m
+    rate_delay_ms: 0
+    event_range_size: 100000
+    event_range_min: 10000
+    event_max_retries: 5
+    skip_v3_pools: false
+
+  # Avalanche-specific pool discovery caps
+  avalanche:
+    v2_max_pairs: 0              # 0 = no limit, scan ALL V2 factory pairs
+    lb_max_pairs: 0              # 0 = no limit, scan ALL LB factory pairs (V2.0, V2.1, V2.2 enabled)
+    registration_interval_ms: 5000  # Pause between batch registrations (ms)
+
+  channels:
+    price_updates: 2000
+    reserves_updates: 2000
+    gas_updates: 500
+    swap_events: 2000
+    status_broadcast: 50
+
+  # Solana
+  solana:
+    max_pools_per_dex: 2000
+    min_liquidity_lamports: 5000000000   # 5 SOL
+
+  # TON
+  ton:
+    max_pools_per_dex: 100000
+    quote_refresh_interval: 5s
+
+  timeouts:
+    token_decimals: 5s
+    pool_discovery: 3600s
+    pool_lookup: 3s
+    price_quote: 30s
+    token_lookup: 10s
+    stream_event: 5s
+    ton_reserve_fetch: 10s
+    ton_token_fetch: 5s
+    common_pair_lookup: 5s
+    fast_quote: 3s
+    generic_http: 60s
+    stonfi_pools_api: 240s
+    ton_dex_pools_api: 180s
+    solana_pools_api: 60s
+    token_metadata_api: 60s
+    tx_history_api: 120s
+
+brain:
+  core:
+    learning_rate: 0.05
+    decay_rate: 0.01
+    life_force_decay: 0.005
+    birth_threshold: 0.3
+    death_threshold: 0.1
+    max_nodes: 100000
+    max_connections: 500000
+    min_profit_usd: 0.01
+    max_slippage_pct: 3.0
+
+  plasticity:
+    success_multiplier: 1.5
+    failure_multiplier: 2.0
+    anti_hebbian_strength: 0.5
+    simulation_discount: 0.5
+    loop_interval: 5m
+
+  neurogenesis:
+    min_activity: 0.3
+    min_profit: 0.01
+    min_success_rate: 0.5
+    max_nodes_per_hour: 100
+    max_nodes_per_chain: 30000
+    max_nodes_per_dex: 15000
+    initial_connection_weight: 0.5
+    auto_connect_threshold: 0.7
+    proof_period_hours: 24
+    max_connections_per_pool: 20
+    loop_interval: 5m
+
+  apoptosis:
+    min_life_force: 0.1
+    min_confidence: 0.2
+    min_connections: 1
+    life_force_grace_period: 1h
+    inactivity_period: 24h
+    min_node_age: 1h
+    min_trades_before_death: 5
+    max_deaths_per_cycle: 100
+    cleanup_interval: 5m
+    weak_connection_threshold: 0.1
+
+  topology:
+    max_path_length: 4
+    path_cache_ttl: 30s
+    max_paths_per_query: 100
+    rebuild_interval: 1m
+
+  decision:
+    min_brain_score: 0.3
+    min_confidence: 0.5
+    max_risk_score: 0.7
+    min_profit_usd: 0.01
+    max_daily_trades: 100
+    max_daily_loss_usd: 100.0
+    max_decision_time: 500ms
+    opportunity_ttl: 30s
+
+  prediction:
+    price_history_window: 1h
+    spread_history_window: 30m
+    min_data_points: 10
+    confidence_threshold: 0.3
+    cache_ttl: 30s
+    pattern_min_occurrences: 5
+    pattern_decay_rate: 0.1
+    weights:
+      brain: 0.25
+      history: 0.20
+      spread: 0.15
+      liquidity: 0.15
+      gas: 0.10
+      time: 0.05
+      complexity: 0.10
+    safe_liquidity_multiplier: 10.0
+    moderate_liquidity_multiplier: 5.0
+    low_liquidity_multiplier: 2.0
+    very_low_liquidity_multiplier: 1.0
+    max_slippage_pct: 3.0
+    confidence_adjust_threshold: 0.7
+    max_safe_amount_multiplier: 2.0
+    profitable_threshold: 0.7
+    breakeven_threshold: 0.5
+    uncertain_threshold: 0.3
+    gas_price_history_size: 100
+    execution_history_size: 100
+    volume_history_size: 100
+
+  hypotheses:
+    max_active: 100
+    ttl: 24h
+    min_tests_to_confirm: 5
+    generation_interval: 5m
+    cleanup_interval: 1h
+
+  sharding:
+    cross_chain_timeout: 30m
+    shard_sync_interval: 30s
+    bridge_update_interval: 5m
+    path_cache_ttl: 5m
+
+  score_weights:
+    confidence: 0.4
+    life_force: 0.3
+    path_weight: 0.3
+
+detector:
+  opportunity_buffer: 1000
+  min_detection_interval: 50ms   # aggressive real-time
+  price_graph_cache_ttl: 100ms   # avoid stale data
+  base_tokens_cache_ttl: 30s
+  batch_interval: 50ms
+  opportunity_ttl: 60s
+  main_loop_interval: 100ms      # 10x faster main loop
+  context_timeout: 5s
+
+executor:
+  tx_deadline: 5m
+  execute_interval: 2s
+  nonce_monitor_interval: 2s
+  pending_monitor_interval: 10s
+  pending_poll_interval: 500ms
+  default_gas_limit: 300000
+  max_gas_limit: 500000
+  max_gas_price_gwei: 100
+  tx_timeout: 30s
+  confirmation_blocks: 2
+  max_retries: 3
+  retry_delay: 1s
+  nonce_timeout: 60s
+  min_execution_liquidity_usd: 1
+
+risk:
+  approval_threshold: 50
+  min_profit_gas_ratio: 1.01
+  levels:
+    critical: 75
+    high: 50
+    medium: 25
+  penalties:
+    daily_trade_limit: 30
+    hourly_trade_limit: 20
+    daily_loss_limit: 50
+    consecutive_losses: 40
+    min_time_between: 10
+    position_size: 15
+    high_gas: 20
+    low_liquidity: 25
+    high_impact: 20
+    honeypot: 100
+    low_safety: 30
+    high_buy_tax: 25
+    high_sell_tax: 25
+
+security:
+  http_timeout: 30s
+  cache_cleanup_interval: 5m
+  goplus_confidence: 90
+  honeypot_is_confidence: 85
+  base_safety_score: 100
+  penalties:
+    honeypot: 100
+    cannot_buy: 50
+    cannot_sell: 100
+    high_buy_tax: 30
+    high_sell_tax: 30
+    not_verified: 20
+    uses_proxy: 15
+    mintable: 15
+    pausable: 15
+    has_blacklist: 10
+    ownership_active: 10
+    high_concentration: 15
+    creator_holdings: 10
+    low_holders: 10
+    high_slippage: 15
+    low_liquidity: 10
+    unusual_holders: 20
+    recent_contract: 25
+    suspicious_name: 10
+    missing_metadata: 15
+    small_decimals: 5
+    critical_issues: 30
+  # On-chain check thresholds
+  onchain:
+    low_score: 50
+    low_confidence: 30
+    moderate_score: 70
+    moderate_confidence: 50
+    non_standard_decimals_penalty: 20
+    invalid_decimals_penalty: 10
+    max_valid_decimals: 18
+
+state:
+  max_price_age: 120s  # Must be > scan cycle interval (~50s). Prices are from on-chain reads — valid until next block.
+
+storage:
+  redis:
+    min_idle_conns: 2
+    dial_timeout: 5s
+    read_timeout: 3s
+    write_timeout: 3s
+    health_timeout: 10s
+    key_prefix: "neuroarb:"
+    ttl: 10s
+    cleanup_interval: 10s
+
+  clickhouse:
+    max_execution_time: 60s
+    dial_timeout: 10s
+    max_open_conns: 10
+    max_idle_conns: 5
+    conn_max_lifetime: 1h
+    health_timeout: 10s
+
+  defaults:
+    max_consecutive_losses: 3
+    cooldown_after_loss: 300s
+    min_safety_score: 70
+
+# PEAK HOURS (UTC)
+trading_hours:
+  peak_start: 13        # UTC 13:00
+  peak_end: 21          # UTC 21:00
+  high_start: 8         # UTC 08:00
+  high_end: 12          # UTC 12:00
+  night_start: 22       # UTC 22:00
+  night_end: 4          # UTC 04:00

@@ -1,0 +1,103 @@
+{
+  "title": "Trades",
+  "subtitle": "Trading history and performance",
+
+  "table": {
+    "time": "Time",
+    "pair": "Pair",
+    "type": "Type",
+    "chain": "Chain",
+    "dex": "DEX",
+    "amountIn": "Amount In",
+    "amountOut": "Amount Out",
+    "profit": "Profit",
+    "gas": "Gas",
+    "status": "Status",
+    "txHash": "TX Hash"
+  },
+
+  "types": {
+    "direct": "Direct",
+    "triangular": "Triangular",
+    "multiHop": "Multi-Hop"
+  },
+
+  "statuses": {
+    "pending": "Pending",
+    "success": "Success",
+    "failed": "Failed",
+    "reverted": "Reverted"
+  },
+
+  "filters": {
+    "allChains": "All Chains",
+    "allStatuses": "All Statuses",
+    "allTypes": "All Types",
+    "dateRange": "Date Range"
+  },
+
+  "stats": {
+    "totalTrades": "Total Trades",
+    "profitable": "Profitable",
+    "totalProfit": "Total Profit",
+    "totalVolume": "Total Volume",
+    "avgProfit": "Avg Profit",
+    "winRate": "Win Rate"
+  },
+
+  "details": {
+    "title": "Trade Details",
+    "execution": "Execution",
+    "executionTime": "Execution Time",
+    "slippage": "Slippage",
+    "expected": "Expected",
+    "received": "Received",
+    "aiConfidence": "AI Confidence",
+    "aiAnalysis": "AI Analysis",
+    "riskScore": "Risk Score",
+    "viewOnExplorer": "View on Explorer",
+    "profitLoss": "Profit/Loss",
+    "netProfit": "Net Profit",
+    "gasCost": "Gas Cost",
+    "time": "Time",
+    "transaction": "Transaction",
+    "error": "Error",
+    "notFound": "Trade not found",
+    "notFoundDesc": "The specified trade could not be found"
+  },
+
+  "empty": {
+    "title": "No trades yet",
+    "description": "Trades will appear here once the system starts executing arbitrage opportunities"
+  },
+
+  "execStats": {
+    "title": "Execution Stats",
+    "processed": "Processed",
+    "executed": "Executed",
+    "skipped": "Skipped",
+    "successRate": "Success Rate",
+    "reverts": "Reverts",
+    "profit": "Profit",
+    "gasPerDay": "Gas/Day"
+  },
+
+  "liveSection": {
+    "title": "Live Trades",
+    "noLiveTrades": "No live trades",
+    "details": "Details",
+    "amountIn": "Amount In",
+    "amountOut": "Amount Out",
+    "slippage": "Slippage",
+    "gas": "Gas",
+    "execTime": "Execution Time",
+    "aiConfidence": "AI Confidence",
+    "txHash": "TX Hash"
+  },
+
+  "mode": {
+    "auto": "Auto",
+    "dryRun": "Dry Run",
+    "alert": "Alert"
+  }
+}

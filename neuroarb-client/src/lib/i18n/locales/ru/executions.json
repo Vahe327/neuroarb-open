@@ -1,0 +1,85 @@
+{
+  "title": "Исполнения",
+  "subtitle": "Вызовы смарт-контрактов и история исполнения сделок",
+  "filters": {
+    "allChains": "Все сети",
+    "allModes": "Все режимы",
+    "allStatuses": "Все статусы",
+    "allStrategies": "Все стратегии"
+  },
+  "mode": {
+    "direct": "Прямой роутер",
+    "contract": "Смарт-контракт",
+    "onchain": "On-Chain бот"
+  },
+  "strategy": {
+    "arbitrage": "Арбитраж",
+    "backrun": "Бэкран",
+    "sandwich": "Сэндвич"
+  },
+  "routeType": {
+    "direct": "2-DEX",
+    "triangular": "Треугольный",
+    "multi_hop": "Мульти-хоп"
+  },
+  "flashSource": {
+    "balancer": "Balancer (0%)",
+    "uniswap_v2": "Uniswap V2 (0.3%)",
+    "uniswap_v3": "Uniswap V3",
+    "own_funds": "Свои средства",
+    "pancakeswap_v3": "PancakeSwap V3 (0%)",
+    "pancakeswap_v2": "PancakeSwap V2 (0.25%)",
+    "dodo_v2": "DODO V2 (0%)",
+    "biswap": "BiSwap (0.1%)",
+    "thena": "Thena",
+    "aave_v3": "AAVE V3 (0.05%)",
+    "traderjoe_v2": "TraderJoe V2"
+  },
+  "table": {
+    "time": "Время",
+    "chain": "Сеть",
+    "mode": "Режим",
+    "strategy": "Стратегия",
+    "txHash": "Хэш транзакции",
+    "contract": "Контракт",
+    "flashLoan": "Flash Loan",
+    "profit": "Прибыль",
+    "gasCost": "Стоимость газа",
+    "gasUsed": "Газ использовано",
+    "gasPrice": "Цена газа",
+    "status": "Статус",
+    "legs": "Шаги",
+    "block": "Блок",
+    "slippage": "Проскальзывание",
+    "executionTime": "Время исполнения",
+    "pair": "Пара"
+  },
+  "stats": {
+    "totalExecutions": "Всего исполнений",
+    "contractCalls": "Вызовы контрактов",
+    "directSwaps": "Прямые свопы",
+    "onchainBots": "On-Chain боты",
+    "totalProfit": "Общая прибыль",
+    "totalGas": "Общий газ",
+    "successRate": "Успешность",
+    "avgExecTime": "Среднее время"
+  },
+  "legs": {
+    "title": "Шаги свопа",
+    "dex": "DEX",
+    "pool": "Пул",
+    "tokenIn": "Токен вход",
+    "tokenOut": "Токен выход",
+    "slippage": "Проскальзывание",
+    "status": "Статус"
+  },
+  "statuses": {
+    "success": "Успешно",
+    "failed": "Ошибка",
+    "pending": "Ожидание",
+    "reverted": "Откат"
+  },
+  "noExecutions": "Исполнений пока нет. Сделки появятся здесь при исполнении.",
+  "viewOnExplorer": "Смотреть в эксплорере",
+  "viewContract": "Смотреть контракт"
+}

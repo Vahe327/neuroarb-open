@@ -1,0 +1,101 @@
+# NeuroArb .gitignore
+
+# Secrets & Config
+.env
+.env.*
+!.env.example
+configs/config.yaml
+bx_artifacts/
+
+# Go binaries & build
+/neuroarb
+/neuroarb.bak*
+/neuroarb.new
+/configure_arbitrum_contract
+build/
+bin/
+*.exe
+*.out
+coverage.out
+coverage.html
+
+# Python (brain_ml)
+brain_ml/venv/
+brain_ml/__pycache__/
+brain_ml/**/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Node / Contracts
+node_modules/
+Contrackt/evm/artifacts/
+Contrackt/evm/cache/
+Contrackt/evm/foundry-test/out/
+Contrackt/evm/foundry-test/cache/
+Contrackt/evm/foundry-test/lib/
+Contrackt/evm/foundry-test-bsc/out/
+Contrackt/evm/foundry-test-bsc/cache/
+Contrackt/evm/foundry-test-bsc/lib/
+Contrackt/evm/foundry-test-avalanche/out/
+Contrackt/evm/foundry-test-avalanche/cache/
+Contrackt/evm/foundry-test-avalanche/lib/
+Contrackt/evm/.env
+
+# Runtime data
+data/*.json
+data/*.db
+data/brain_ml/models/*.pt
+data/brain_ml/models/*.npz
+data/sqlite/
+data/logs/
+!data/.gitkeep
+!data/brain_ml/.gitkeep
+
+# Logs
+/logs/
+*.log
+*.log.gz
+*.jsonl
+
+# PID files
+*.pid
+.neuroarb.pid
+.brain_ml.pid
+
+# Keys & Certs
+*.pem
+*.key
+*.enc
+*.p12
+
+# Temp files
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+
+# Git submodules (managed separately)
+.gitmodules
+
+# Misc
+bx_artifacts.zip
+new_func.go.tmp
+contract_executor/__pycache__/
+
+# Rust build
+target/
+
+# Deployment records (contain wallet addresses)
+Contrackt/evm/deployments/
+Contrackt/ton/deployment_*.json
+Contrackt/evm/foundry-test*/out/
+Contrackt/evm/foundry-test*/lib/

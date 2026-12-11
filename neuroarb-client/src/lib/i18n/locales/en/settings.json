@@ -1,0 +1,124 @@
+{
+  "title": "Settings",
+  "subtitle": "Configure your trading preferences",
+
+  "sections": {
+    "trading": "Trading",
+    "risk": "Risk Management",
+    "security": "Security",
+    "ai": "AI Settings",
+    "notifications": "Notifications",
+    "tokens": "Token Lists",
+    "api": "API Keys"
+  },
+
+  "trading": {
+    "title": "Trading Settings",
+    "mode": "Trading Mode",
+    "modes": {
+      "auto": "Auto Trading",
+      "alert": "Alert Only",
+      "dryRun": "Dry Run (Simulation)"
+    },
+    "modeDescriptions": {
+      "auto": "System will automatically execute profitable trades",
+      "alert": "You will receive alerts but trades won't be executed",
+      "dryRun": "Simulate trades without real execution"
+    },
+    "minSpread": "Minimum Spread (%)",
+    "minLiquidity": "Minimum Liquidity ($)",
+    "minLiquidityDesc": "Minimum pool liquidity for arbitrage",
+    "maxSlippage": "Maximum Slippage (%)",
+    "minProfit": "Minimum Profit ($)",
+    "minProfitDesc": "Minimum profit to show opportunity",
+    "gasMultiplier": "Gas Multiplier",
+    "baseAsset": "Base Asset",
+    "enableTriangular": "Enable Triangular Arbitrage",
+    "enableNewTokens": "Allow New Tokens"
+  },
+
+  "risk": {
+    "title": "Risk Management",
+    "maxTradeUsd": "Max Trade Amount ($)",
+    "maxTradePercent": "Max Trade (% of Balance)",
+    "dailyLossLimit": "Daily Loss Limit ($)",
+    "maxConsecutiveLosses": "Max Consecutive Losses",
+    "cooldownAfterLoss": "Cooldown After Loss (seconds)",
+    "description": "These settings help protect your capital from excessive losses",
+    "stopLoss": "Stop Loss",
+    "takeProfit": "Take Profit",
+    "closeAt": "Close at"
+  },
+
+  "security": {
+    "title": "Security Settings",
+    "honeypotCheck": "Honeypot Detection",
+    "honeypotDescription": "Scan tokens for potential scams before trading",
+    "minSafetyScore": "Minimum Safety Score",
+    "simulationRequired": "Require Transaction Simulation",
+    "simulationDescription": "Simulate every trade before execution",
+    "whitelistOnly": "Whitelist Only Mode",
+    "whitelistDescription": "Only trade tokens from your whitelist",
+    "twoFa": "Two-Factor Authentication",
+    "createKey": "Create Key",
+    "primaryApiKey": "Primary API Key",
+    "active": "Active"
+  },
+
+  "ai": {
+    "title": "AI Settings",
+    "mode": "AI Mode",
+    "modes": {
+      "conservative": "Conservative",
+      "moderate": "Moderate",
+      "aggressive": "Aggressive"
+    },
+    "modeDescriptions": {
+      "conservative": "Lower risk, fewer trades, higher confidence required",
+      "moderate": "Balanced approach between risk and opportunity",
+      "aggressive": "Higher risk tolerance, more trades, lower thresholds"
+    },
+    "confidenceThreshold": "Confidence Threshold",
+    "features": "AI Features",
+    "marketSentiment": "Market Sentiment",
+    "pricePrediction": "Price Prediction",
+    "riskAnalysis": "Risk Analysis"
+  },
+
+  "notifications": {
+    "title": "Notification Settings",
+    "telegram": "Telegram Notifications",
+    "telegramDescription": "Receive alerts via Telegram bot",
+    "telegramChatIdPlaceholder": "Telegram Chat ID",
+    "email": "Email Notifications",
+    "notifyOnTrade": "Notify on Every Trade",
+    "notifyOnProfit": "Notify on Profit",
+    "notifyOnLoss": "Notify on Loss",
+    "notifyOnError": "Notify on Errors",
+    "minProfitToNotify": "Min Profit to Notify ($)",
+    "dailyReport": "Daily Report",
+    "dailyReportTime": "Report Time"
+  },
+
+  "tokens": {
+    "whitelist": {
+      "title": "Token Whitelist",
+      "description": "Tokens you trust and want to trade",
+      "add": "Add Token",
+      "empty": "No tokens in whitelist"
+    },
+    "blacklist": {
+      "title": "Token Blacklist",
+      "description": "Tokens you want to avoid",
+      "add": "Add Token",
+      "empty": "No tokens in blacklist"
+    }
+  },
+
+  "save": "Save Changes",
+  "saved": "Settings saved successfully",
+  "reset": "Reset to Defaults",
+  "resetConfirm": "Are you sure you want to reset all settings?",
+  "usingDefaults": "Using default settings",
+  "usingDefaultsDesc": "Failed to load settings from server. Changes will be saved locally."
+}

@@ -1,0 +1,146 @@
+{
+  "title": "Wallets",
+  "subtitle": "Manage wallets across all blockchains",
+
+  "overview": {
+    "title": "Wallet Overview",
+    "totalBalance": "Total Balance",
+    "walletsCreated": "Wallets Created",
+    "chains": "Chains"
+  },
+
+  "create": {
+    "title": "Create Wallet",
+    "description": "Generate a new wallet for the selected blockchain",
+    "selectChain": "Select Blockchain",
+    "button": "Create Wallet",
+    "creating": "Creating...",
+    "success": "Wallet created successfully",
+    "alreadyExists": "Wallet already exists for this chain",
+    "saveKeyWarning": "Save your private key!",
+    "saveKeyDescription": "This is the only time you will see this key. Without it, you cannot recover access to your wallet.",
+    "privateKey": "Private Key",
+    "keyCopied": "Key copied",
+    "keyDismiss": "I saved the key"
+  },
+
+  "import": {
+    "title": "Import Wallet",
+    "description": "Import an existing wallet using your private key",
+    "privateKey": "Private Key",
+    "privateKeyPlaceholder": "Enter your private key",
+    "button": "Import Wallet",
+    "importing": "Importing...",
+    "success": "Wallet imported successfully",
+    "warning": "Never share your private key with anyone. It is encrypted and stored locally."
+  },
+
+  "deposit": {
+    "title": "Deposit",
+    "description": "Send tokens to this address to deposit",
+    "address": "Deposit Address",
+    "qrCode": "Scan QR Code",
+    "copied": "Address copied!",
+    "copyAddress": "Copy Address",
+    "selectChain": "Select chain to deposit",
+    "noWallet": "Create a wallet first to get a deposit address",
+    "warning": "Only send {{chain}} network tokens to this address. Sending tokens from other networks may result in permanent loss."
+  },
+
+  "withdraw": {
+    "title": "Withdraw",
+    "description": "Send tokens from your wallet to an external address",
+    "token": "Token",
+    "selectToken": "Select token",
+    "amount": "Amount",
+    "amountPlaceholder": "0.00",
+    "maxAmount": "Max",
+    "toAddress": "Recipient Address",
+    "toAddressPlaceholder": "Enter recipient address",
+    "selectChain": "Select chain",
+    "button": "Send",
+    "sending": "Sending...",
+    "success": "Withdrawal submitted successfully",
+    "txHash": "Transaction Hash",
+    "availableBalance": "Available: {{balance}} {{symbol}}",
+    "insufficientBalance": "Insufficient balance",
+    "invalidAddress": "Invalid address"
+  },
+
+  "wallet": {
+    "address": "Address",
+    "balance": "Balance",
+    "chain": "Chain",
+    "created": "Created",
+    "notCreated": "Not Created",
+    "status": "Status",
+    "active": "Active",
+    "viewExplorer": "View in Explorer"
+  },
+
+  "chain": {
+    "ton": "TON",
+    "solana": "Solana",
+    "ethereum": "Ethereum",
+    "bsc": "BNB Chain",
+    "polygon": "Polygon",
+    "avalanche": "Avalanche",
+    "fantom": "Fantom",
+    "sonic": "Sonic",
+    "gnosis": "Gnosis",
+    "celo": "Celo",
+    "flare": "Flare",
+    "kaia": "Kaia",
+    "arbitrum": "Arbitrum",
+    "arbitrum_nova": "Arbitrum Nova",
+    "optimism": "Optimism",
+    "base": "Base",
+    "blast": "Blast",
+    "mantle": "Mantle",
+    "mode": "Mode",
+    "zora": "Zora",
+    "worldchain": "World Chain",
+    "fraxtal": "Fraxtal",
+    "ink": "Ink",
+    "lisk": "Lisk",
+    "soneium": "Soneium",
+    "unichain": "Unichain",
+    "cyber": "Cyber",
+    "redstone": "Redstone",
+    "zksync": "zkSync Era",
+    "linea": "Linea",
+    "scroll": "Scroll",
+    "polygon_zkevm": "Polygon zkEVM",
+    "abstract": "Abstract",
+    "immutable_zkevm": "Immutable zkEVM",
+    "morph": "Morph",
+    "gravity": "Gravity",
+    "hemi": "Hemi",
+    "xai": "Xai",
+    "b3": "B3",
+    "sei": "Sei",
+    "peaq": "Peaq"
+  },
+
+  "tabs": {
+    "overview": "Overview",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "create": "Create / Import"
+  },
+
+  "empty": {
+    "title": "No wallets yet",
+    "description": "Create or import a wallet to get started"
+  },
+
+  "history": {
+    "title": "Recent Withdrawals",
+    "noHistory": "No withdrawal history",
+    "token": "Token",
+    "amount": "Amount",
+    "to": "To",
+    "txHash": "Tx Hash",
+    "status": "Status"
+  }
+}

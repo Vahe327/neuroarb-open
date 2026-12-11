@@ -1,0 +1,46 @@
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+flash_arb = "FLASHarbXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+
+[programs.devnet]
+flash_arb = "FLASHarbXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+
+[programs.mainnet]
+flash_arb = "FLASHarbXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+
+# Deployment instructions:
+#
+# 1. Generate program keypair:
+#    solana-keygen grind --starts-with FLASH:1
+#    cp FLASHxxxxxxx.json target/deploy/flash_arb-keypair.json
+#
+# 2. Build:
+#    anchor build
+#
+# 3. Get program ID:
+#    solana address -k target/deploy/flash_arb-keypair.json
+#    Update declare_id!() in flash_arb.rs and [programs.*] above
+#
+# 4. Build again with correct ID:
+#    anchor build
+#
+# 5. Deploy:
+#    anchor deploy --provider.cluster devnet    # Test first!
+#    anchor deploy --provider.cluster mainnet   # Production
+#
+# 6. Initialize:
+#    anchor run initialize -- --brain <BRAIN_PUBKEY>
+#

@@ -1,0 +1,74 @@
+{
+  "title": "Возможности",
+  "subtitle": "Арбитражные возможности в реальном времени",
+
+  "live": "LIVE",
+  "scanning": "Поиск возможностей...",
+
+  "card": {
+    "spread": "Спред",
+    "profit": "Профит",
+    "liquidity": "Ликвидность",
+    "gas": "Газ",
+    "netProfit": "Чистый профит",
+    "grossProfit": "Валовый профит",
+    "safetyScore": "Безопасность",
+    "expiresIn": "Истекает скоро",
+    "expiresAt": "Истекает",
+    "path": "Путь",
+    "route": "Маршрут",
+    "execute": "Исполнить",
+    "details": "Подробнее",
+    "tradeAmount": "Сумма",
+    "type": "Тип",
+    "direct": "Прямой",
+    "triangular": "Треугольный",
+    "crossDex": "Кросс-DEX",
+    "multiHop": "Мульти-хоп",
+    "tokenAddress": "Адрес",
+    "dexRoute": "Биржи",
+    "collapse": "Свернуть"
+  },
+
+  "filters": {
+    "minProfit": "Мин. профит",
+    "minLiquidity": "Мин. ликвидность",
+    "chains": "Сети"
+  },
+
+  "safety": {
+    "safe": "Безопасно",
+    "caution": "Осторожно",
+    "risky": "Рискованно"
+  },
+
+  "history": {
+    "title": "История возможностей",
+    "found": "Найдено",
+    "executed": "Исполнено",
+    "skipped": "Пропущено",
+    "expired": "Истекло"
+  },
+
+  "empty": {
+    "title": "Нет возможностей",
+    "description": "Система ищет арбитражные возможности. Они появятся здесь в реальном времени."
+  },
+
+  "scanner": {
+    "title": "Статус сканера",
+    "arbitragePairs": "Арбитражные пары",
+    "pools": "Пулы",
+    "priceUpdates": "Обновлений цен",
+    "latency": "Задержка",
+    "chains": "Сети",
+    "chainProgress": "Прогресс по сетям",
+    "activeDexes": "Активные DEX",
+    "phase": {
+      "idle": "Ожидание",
+      "discovering": "Обнаружение",
+      "scanning": "Сканирование",
+      "complete": "Завершено"
+    }
+  }
+}

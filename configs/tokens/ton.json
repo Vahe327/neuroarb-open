@@ -1,0 +1,118 @@
+{
+  "network": "ton",
+  "chainId": -239,
+  "nativeToken": {
+    "symbol": "TON",
+    "name": "Toncoin",
+    "address": "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
+    "decimals": 9,
+    "logoUri": "https://ton.org/download/ton_logo.png"
+  },
+  "tokens": [
+    {
+      "symbol": "USDT",
+      "name": "Tether USD",
+      "address": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+      "decimals": 6,
+      "priceFeeds": ["stonfi", "dedust"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "address": "EQC61IQRl0_la95t27xhIpjxZt32vl1QQVF2UgTNuvD18W-4",
+      "decimals": 6,
+      "priceFeeds": ["stonfi", "dedust"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "jUSDT",
+      "name": "Jetton USDT",
+      "address": "EQBynBO23ywHy_CgarY9NK9FTz0yDsG82PtcbSTQgGoXwiuA",
+      "decimals": 6,
+      "priceFeeds": ["stonfi"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "jUSDC",
+      "name": "Jetton USDC",
+      "address": "EQB-MPwrd1G6WKNkLz_VnV6WCz9iVFLFGkVgPXGJTqAZ4WdM",
+      "decimals": 6,
+      "priceFeeds": ["stonfi"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "WTON",
+      "name": "Wrapped TON",
+      "address": "EQDQoc5M3Bh8eWFephi9bClhevelbZZvWhkqdo80XuY_0qXv",
+      "decimals": 9,
+      "priceFeeds": ["stonfi", "dedust"],
+      "type": "wrapped"
+    },
+    {
+      "symbol": "JETTON",
+      "name": "Jetton Token",
+      "address": "EQAvDfWFG0oYX19jwNDNBBL1rKNT9XfaGP9HyTb5nb2Eml6y",
+      "decimals": 9,
+      "priceFeeds": ["stonfi"],
+      "type": "governance"
+    },
+    {
+      "symbol": "NOT",
+      "name": "Notcoin",
+      "address": "EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT",
+      "decimals": 9,
+      "priceFeeds": ["stonfi", "dedust"],
+      "type": "meme"
+    },
+    {
+      "symbol": "DOGS",
+      "name": "Dogs",
+      "address": "EQCvxJy4eG8hyHBFsZ7eePxrRsUQSFE_jpptRAYBmcG_DOGS",
+      "decimals": 9,
+      "priceFeeds": ["stonfi", "dedust"],
+      "type": "meme"
+    }
+  ],
+  "dexes": {
+    "stonfi": {
+      "name": "STON.fi",
+      "routerAddress": "EQB3ncyBUTjZUA5EnFKR5_EnOMI9V1tTEAAPaiU71gc4TiUt",
+      "factoryAddress": "EQBfBWT7X2BHg9tXAxzhz2aKiNTU1tpt5NsiK0uSDW_YAJ67",
+      "type": "uniswap_v2",
+      "fee": 30,
+      "active": true
+    },
+    "dedust": {
+      "name": "DeDust",
+      "routerAddress": "EQBfBWT7X2BHg9tXAxzhz2aKiNTU1tpt5NsiK0uSDW_DDDST",
+      "factoryAddress": "EQB4M2h7x8R2J5Dpm1mCK9u6X_YGnPnH7XwKTnfqrNjfDDST",
+      "type": "uniswap_v2",
+      "fee": 30,
+      "active": true
+    }
+  },
+  "pairs": [
+    {"token0": "TON", "token1": "USDT", "dexes": ["stonfi", "dedust"]},
+    {"token0": "TON", "token1": "USDC", "dexes": ["stonfi", "dedust"]},
+    {"token0": "TON", "token1": "NOT", "dexes": ["stonfi", "dedust"]},
+    {"token0": "TON", "token1": "DOGS", "dexes": ["stonfi", "dedust"]},
+    {"token0": "USDT", "token1": "USDC", "dexes": ["stonfi"]},
+    {"token0": "USDT", "token1": "NOT", "dexes": ["stonfi", "dedust"]},
+    {"token0": "USDT", "token1": "DOGS", "dexes": ["stonfi", "dedust"]}
+  ],
+  "whitelist": [
+    "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
+    "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+    "EQC61IQRl0_la95t27xhIpjxZt32vl1QQVF2UgTNuvD18W-4",
+    "EQAvlWFDxGF2lXm67y4yzC17wYKD9A0guwPkMs1gOsM__NOT",
+    "EQCvxJy4eG8hyHBFsZ7eePxrRsUQSFE_jpptRAYBmcG_DOGS"
+  ],
+  "blacklist": [],
+  "securitySettings": {
+    "minLiquidity": 10000,
+    "maxSlippage": 3,
+    "requireVerified": false,
+    "honeypotCheck": true
+  }
+}

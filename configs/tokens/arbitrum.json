@@ -1,0 +1,168 @@
+{
+  "network": "arbitrum",
+  "chainId": 42161,
+  "nativeToken": {
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "address": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+    "decimals": 18,
+    "logoUri": "https://assets.coingecko.com/coins/images/279/small/ethereum.png"
+  },
+  "tokens": [
+    {
+      "symbol": "WETH",
+      "name": "Wrapped Ether",
+      "address": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+      "decimals": 18,
+      "priceFeeds": ["uniswap", "sushiswap", "camelot"],
+      "type": "wrapped"
+    },
+    {
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "decimals": 6,
+      "priceFeeds": ["uniswap", "sushiswap", "camelot"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "USDC.e",
+      "name": "Bridged USDC",
+      "address": "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",
+      "decimals": 6,
+      "priceFeeds": ["uniswap", "sushiswap"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "USDT",
+      "name": "Tether USD",
+      "address": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "decimals": 6,
+      "priceFeeds": ["uniswap", "sushiswap", "camelot"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "DAI",
+      "name": "Dai Stablecoin",
+      "address": "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+      "decimals": 18,
+      "priceFeeds": ["uniswap", "sushiswap"],
+      "type": "stablecoin"
+    },
+    {
+      "symbol": "WBTC",
+      "name": "Wrapped BTC",
+      "address": "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f",
+      "decimals": 8,
+      "priceFeeds": ["uniswap", "sushiswap"],
+      "type": "bridged"
+    },
+    {
+      "symbol": "ARB",
+      "name": "Arbitrum",
+      "address": "0x912CE59144191C1204E64559FE8253a0e49E6548",
+      "decimals": 18,
+      "priceFeeds": ["uniswap", "sushiswap", "camelot"],
+      "type": "governance"
+    },
+    {
+      "symbol": "GMX",
+      "name": "GMX",
+      "address": "0xfc5A1A6EB076a2C7aD06eD22C90d7E710E35ad0a",
+      "decimals": 18,
+      "priceFeeds": ["uniswap", "sushiswap"],
+      "type": "defi"
+    },
+    {
+      "symbol": "LINK",
+      "name": "Chainlink Token",
+      "address": "0xf97f4df75117a78c1A5a0DBb814Af92458539FB4",
+      "decimals": 18,
+      "priceFeeds": ["uniswap", "sushiswap"],
+      "type": "oracle"
+    },
+    {
+      "symbol": "UNI",
+      "name": "Uniswap",
+      "address": "0xFa7F8980b0f1E64A2062791cc3b0871572f1F7f0",
+      "decimals": 18,
+      "priceFeeds": ["uniswap"],
+      "type": "governance"
+    },
+    {
+      "symbol": "GRAIL",
+      "name": "Camelot Token",
+      "address": "0x3d9907F9a368ad0a51Be60f7Da3b97cf940982D8",
+      "decimals": 18,
+      "priceFeeds": ["camelot"],
+      "type": "dex"
+    }
+  ],
+  "dexes": {
+    "uniswap": {
+      "name": "Uniswap V3",
+      "routerAddress": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+      "factoryAddress": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+      "quoterAddress": "0xb27308f9F90D607463bb33eA1BeBb41C27CE5AB6",
+      "type": "uniswap_v3",
+      "fees": [100, 500, 3000, 10000],
+      "active": true
+    },
+    "sushiswap": {
+      "name": "SushiSwap",
+      "routerAddress": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506",
+      "factoryAddress": "0xc35DADB65012eC5796536bD9864eD8773aBc74C4",
+      "type": "uniswap_v2",
+      "fee": 30,
+      "active": true
+    },
+    "camelot": {
+      "name": "Camelot",
+      "routerAddress": "0xc873fEcbd354f5A56E00E710B90EF4201db2448d",
+      "factoryAddress": "0x6EcCab422D763aC031210895C81787E87B43A652",
+      "type": "uniswap_v2",
+      "fee": 30,
+      "active": true
+    },
+    "traderjoe": {
+      "name": "TraderJoe",
+      "routerAddress": "0xb4315e873dBcf96Ffd0acd8EA43f689D8c20fB30",
+      "factoryAddress": "0x8597db3ba8DE6BAadEDA8cba4dAC653E24a0e57B",
+      "type": "uniswap_v2",
+      "fee": 30,
+      "active": false
+    }
+  },
+  "pairs": [
+    {"token0": "WETH", "token1": "USDC", "dexes": ["uniswap", "sushiswap", "camelot"]},
+    {"token0": "WETH", "token1": "USDT", "dexes": ["uniswap", "sushiswap", "camelot"]},
+    {"token0": "WETH", "token1": "USDC.e", "dexes": ["uniswap", "sushiswap"]},
+    {"token0": "WETH", "token1": "DAI", "dexes": ["uniswap", "sushiswap"]},
+    {"token0": "WETH", "token1": "WBTC", "dexes": ["uniswap", "sushiswap"]},
+    {"token0": "WETH", "token1": "ARB", "dexes": ["uniswap", "sushiswap", "camelot"]},
+    {"token0": "USDC", "token1": "USDT", "dexes": ["uniswap", "sushiswap"]},
+    {"token0": "USDC", "token1": "DAI", "dexes": ["uniswap"]},
+    {"token0": "USDC", "token1": "ARB", "dexes": ["uniswap", "camelot"]},
+    {"token0": "ARB", "token1": "USDT", "dexes": ["uniswap", "sushiswap", "camelot"]},
+    {"token0": "WBTC", "token1": "USDC", "dexes": ["uniswap", "sushiswap"]},
+    {"token0": "GMX", "token1": "WETH", "dexes": ["uniswap", "sushiswap"]},
+    {"token0": "GRAIL", "token1": "WETH", "dexes": ["camelot"]}
+  ],
+  "whitelist": [
+    "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+    "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+    "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",
+    "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+    "0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+    "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f",
+    "0x912CE59144191C1204E64559FE8253a0e49E6548",
+    "0xfc5A1A6EB076a2C7aD06eD22C90d7E710E35ad0a"
+  ],
+  "blacklist": [],
+  "securitySettings": {
+    "minLiquidity": 100000,
+    "maxSlippage": 1,
+    "requireVerified": true,
+    "honeypotCheck": true
+  }
+}

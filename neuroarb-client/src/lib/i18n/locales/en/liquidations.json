@@ -1,0 +1,75 @@
+{
+  "title": "Liquidations",
+  "subtitle": "Real-time lending protocol liquidation monitor",
+  "circuitBreakerOpen": "Circuit Breaker Open",
+  "stats": {
+    "totalScans": "Total Scans",
+    "detected": "Detected",
+    "executed": "Executed",
+    "reverts": "Reverts",
+    "totalProfit": "Total Profit",
+    "queue": "Queue"
+  },
+  "chainStatus": {
+    "title": "Chain Status",
+    "cbOpen": "CB OPEN",
+    "borrowersTracked": "borrowers tracked"
+  },
+  "liveFeed": {
+    "title": "Live Feed",
+    "events": "{{count}} events",
+    "waiting": "Waiting for liquidation events...",
+    "clear": "Clear"
+  },
+  "status": {
+    "queued": "QUEUED",
+    "not_profitable": "LOW PROFIT",
+    "eval_error": "EVAL ERR",
+    "no_flash": "NO FLASH",
+    "no_collateral": "NO COLL",
+    "no_route": "NO ROUTE",
+    "sizing_fail": "SIZE FAIL",
+    "opp": "OPP",
+    "success": "SUCCESS",
+    "revert": "REVERT",
+    "withdraw": "WITHDRAW",
+    "reverted": "reverted"
+  },
+  "history": {
+    "title": "Execution History",
+    "total": "{{count}} total",
+    "time": "Time",
+    "chain": "Chain",
+    "protocol": "Protocol",
+    "borrower": "Borrower",
+    "expected": "Expected",
+    "actual": "Actual",
+    "gas": "Gas",
+    "status": "Status",
+    "tx": "TX",
+    "noExecutions": "No executions yet",
+    "ok": "OK",
+    "fail": "FAIL"
+  },
+  "summary": {
+    "title": "Session Summary",
+    "profit": "Profit (session)",
+    "winRate": "Win Rate",
+    "success": "Success",
+    "failed": "Failed"
+  },
+  "borrowers": {
+    "title": "Borrower Positions",
+    "count": "{{count}} borrowers",
+    "scanned": "scanned",
+    "active": "active",
+    "none": "No borrower data yet",
+    "debt": "Debt",
+    "coll": "Collateral",
+    "shortfall": "Shortfall",
+    "buffer": "Buffer",
+    "hf": "HF",
+    "showDust": "Show empty positions",
+    "hideDust": "Hide empty positions"
+  }
+}

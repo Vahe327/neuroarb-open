@@ -1,0 +1,53 @@
+{
+  "title": "Analytics",
+  "subtitle": "Performance metrics and insights",
+
+  "overview": {
+    "title": "Overview",
+    "totalPnL": "Total P&L",
+    "totalTrades": "Total Trades",
+    "winRate": "Win Rate",
+    "avgProfit": "Avg Profit per Trade",
+    "bestDay": "Best Day",
+    "worstDay": "Worst Day",
+    "profitFactor": "Profit Factor"
+  },
+
+  "charts": {
+    "pnlOverTime": "P&L Over Time",
+    "tradesByChain": "Trades by Chain",
+    "profitByToken": "Profit by Token",
+    "winRateByDay": "Win Rate by Day",
+    "volumeOverTime": "Volume Over Time",
+    "hourlyActivity": "Hourly Activity"
+  },
+
+  "breakdown": {
+    "byChain": "By Chain",
+    "byToken": "By Token",
+    "byType": "By Trade Type",
+    "byDex": "By DEX"
+  },
+
+  "metrics": {
+    "sharpeRatio": "Sharpe Ratio",
+    "maxDrawdown": "Max Drawdown",
+    "avgHoldTime": "Avg Execution Time",
+    "successRate": "Success Rate"
+  },
+
+  "period": {
+    "today": "Today",
+    "week": "This Week",
+    "month": "This Month",
+    "year": "This Year",
+    "all": "All Time",
+    "custom": "Custom Range"
+  },
+
+  "export": {
+    "title": "Export Data",
+    "csv": "Export CSV",
+    "pdf": "Export PDF"
+  }
+}

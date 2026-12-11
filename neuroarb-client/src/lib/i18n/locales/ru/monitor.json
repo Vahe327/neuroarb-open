@@ -1,0 +1,77 @@
+{
+  "title": "Монитор исполнения",
+  "subtitle": "Данные пайплайна в реальном времени",
+  "ago": "{{seconds}}с назад",
+  "noData": "Нет данных",
+  "tabs": {
+    "all": "Все сети",
+    "bsc": "BSC",
+    "avalanche": "AVALANCHE",
+    "sonic": "SONIC"
+  },
+  "waiting": "Ожидание данных монитора...",
+  "waitingSub": "Данные обновляются каждые 2 секунды через WebSocket",
+  "chainInactive": {
+    "bsc": "BSC executor не активен",
+    "avalanche": "Avalanche executor не активен",
+    "sonic": "Sonic executor не активен"
+  },
+  "chain": {
+    "block": "Блок #{{num}}"
+  },
+  "statsCards": {
+    "scans": "Сканы",
+    "msLast": "{{ms}}мс послед.",
+    "opportunities": "Возможности",
+    "executed": "{{count}} исполнено",
+    "reverts": "Откаты",
+    "revertRate": "{{rate}}% откатов",
+    "noExecutions": "нет исполнений",
+    "cycleTime": "Время цикла",
+    "scanRoute": "скан:{{scan}} маршрут:{{route}}",
+    "noTimingData": "нет данных о времени"
+  },
+  "mempool": {
+    "title": "Мемпул",
+    "pending": "Ожидает",
+    "scanned": "Сканировано",
+    "matched": "Совпадений",
+    "matchRate": "Доля совпадений"
+  },
+  "blacklist": {
+    "title": "Чёрный список",
+    "temp": "Врем.",
+    "permanent": "Постоянно",
+    "poolsOff": "Пулы откл."
+  },
+  "timeline": {
+    "title": "Лента событий",
+    "events": "{{count}} событий",
+    "noEvents": "Событий пока нет",
+    "labels": {
+      "opp_found": "ВОЗМ.",
+      "sim_pass": "СИМ ОК",
+      "sim_fail": "СИМ ОШИБ",
+      "exec_revert": "ОТКАТ",
+      "blacklisted": "БЛОК",
+      "tx_sent": "TX ОТПР"
+    }
+  },
+  "timing": {
+    "title": "Тайминг пайплайна",
+    "msTotal": "{{ms}}мс всего",
+    "noData": "Нет данных о времени",
+    "scan": "Скан",
+    "route": "Маршрут",
+    "sim": "Сим",
+    "exec": "Исполн.",
+    "total": "Всего"
+  },
+  "graph": {
+    "title": "Здоровье графа",
+    "routes": "Маршруты",
+    "poolsActiveTotal": "Пулы (актив./всего)",
+    "passedEvaluation": "Прошли оценку",
+    "rejected": "Отклонено"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "title": "Sonic",
+  "subtitle": "Арбитражный пайплайн в реальном времени на Sonic",
+
+  "connection": {
+    "connected": "Подключено к Sonic боту",
+    "disconnected": "Отключено от Sonic бота",
+    "reconnecting": "Переподключение...",
+    "reconnect": "Переподключить"
+  },
+
+  "status": {
+    "title": "Статус бота",
+    "running": "Работает",
+    "paused": "Пауза",
+    "stopped": "Остановлен",
+    "wallet": "Кошелёк",
+    "balanceS": "Баланс S",
+    "balanceWS": "Баланс wS",
+    "pools": "Пулы",
+    "tokens": "Токены",
+    "uptime": "Аптайм",
+    "version": "Версия"
+  },
+
+  "pipeline": {
+    "title": "Пайплайн",
+    "cycleTime": "Время цикла",
+    "poolsScanned": "Пулов просканировано",
+    "candidatesFound": "Кандидатов найдено",
+    "candidatesFiltered": "Отфильтровано",
+    "candidatesSimulated": "Симулировано",
+    "executionsSent": "TX отправлено",
+    "executionsSuccess": "Успешных",
+    "executionsFailed": "Неудачных",
+    "totalProfit": "Общий профит",
+    "totalGas": "Общий газ",
+    "successRate": "Процент успеха",
+    "scan": "Скан",
+    "filter": "Фильтр",
+    "simulate": "Симуляция",
+    "execute": "Исполнение"
+  },
+
+  "opportunities": {
+    "title": "Возможности",
+    "route": "Маршрут",
+    "simProfit": "Профит (сим)",
+    "realProfit": "Профит (реал)",
+    "gas": "Газ",
+    "status": "Статус",
+    "reason": "Причина",
+    "found": "Найдена",
+    "filtered": "Отфильтрована",
+    "simulated": "Симулирована",
+    "sent": "Отправлена",
+    "success": "Успех",
+    "reverted": "Реверт",
+    "phantom": "Фантом",
+    "noOpportunities": "Пока нет возможностей"
+  },
+
+  "executions": {
+    "title": "Исполнения",
+    "txHash": "TX Хеш",
+    "profit": "Профит",
+    "gas": "Газ",
+    "block": "Блок",
+    "status": "Статус",
+    "noExecutions": "Пока нет исполнений"
+  },
+
+  "mempool": {
+    "title": "Мемпул",
+    "txHash": "TX Хеш",
+    "from": "От",
+    "to": "Кому",
+    "method": "Метод",
+    "token": "Токен",
+    "amount": "Сумма",
+    "dex": "DEX",
+    "noEvents": "Нет событий мемпула"
+  },
+
+  "pools": {
+    "title": "Обновления пулов",
+    "pool": "Пул",
+    "dex": "DEX",
+    "reserves": "Резервы",
+    "price": "Цена",
+    "type": "Тип",
+    "v2": "V2",
+    "v3": "V3/CL",
+    "solidly": "Solidly",
+    "algebra": "Algebra"
+  },
+
+  "events": {
+    "title": "События блокчейна",
+    "subtitle": "Sync, Swap, Mint, Burn события со всех пулов в реальном времени",
+    "event": "Событие",
+    "pool": "Пул",
+    "block": "Блок",
+    "details": "Детали",
+    "total": "Всего событий",
+    "rate": "Событий/сек",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "sync": "Sync",
+    "v3swap": "V3 Swap",
+    "mint": "Mint",
+    "burn": "Burn",
+    "deposit": "wS Депозит",
+    "withdrawal": "wS Вывод",
+    "reserve0": "Резерв 0",
+    "reserve1": "Резерв 1",
+    "liquidity": "Ликвидность",
+    "tick": "Тик",
+    "amount": "Сумма",
+    "noEvents": "Ожидание событий..."
+  },
+
+  "tabs": {
+    "overview": "Обзор",
+    "opportunities": "Возможности",
+    "executions": "Исполнения",
+    "mempool": "Мемпул",
+    "events": "События"
+  }
+}

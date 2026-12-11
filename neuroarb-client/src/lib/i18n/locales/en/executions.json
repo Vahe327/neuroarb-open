@@ -1,0 +1,85 @@
+{
+  "title": "Executions",
+  "subtitle": "Smart contract calls and trade execution history",
+  "filters": {
+    "allChains": "All Chains",
+    "allModes": "All Modes",
+    "allStatuses": "All Statuses",
+    "allStrategies": "All Strategies"
+  },
+  "mode": {
+    "direct": "Direct Router",
+    "contract": "Smart Contract",
+    "onchain": "On-Chain Bot"
+  },
+  "strategy": {
+    "arbitrage": "Arbitrage",
+    "backrun": "Backrun",
+    "sandwich": "Sandwich"
+  },
+  "routeType": {
+    "direct": "2-DEX",
+    "triangular": "Triangular",
+    "multi_hop": "Multi-Hop"
+  },
+  "flashSource": {
+    "balancer": "Balancer (0%)",
+    "uniswap_v2": "Uniswap V2 (0.3%)",
+    "uniswap_v3": "Uniswap V3",
+    "own_funds": "Own Funds",
+    "pancakeswap_v3": "PancakeSwap V3 (0%)",
+    "pancakeswap_v2": "PancakeSwap V2 (0.25%)",
+    "dodo_v2": "DODO V2 (0%)",
+    "biswap": "BiSwap (0.1%)",
+    "thena": "Thena",
+    "aave_v3": "AAVE V3 (0.05%)",
+    "traderjoe_v2": "TraderJoe V2"
+  },
+  "table": {
+    "time": "Time",
+    "chain": "Chain",
+    "mode": "Mode",
+    "strategy": "Strategy",
+    "txHash": "Tx Hash",
+    "contract": "Contract",
+    "flashLoan": "Flash Loan",
+    "profit": "Profit",
+    "gasCost": "Gas Cost",
+    "gasUsed": "Gas Used",
+    "gasPrice": "Gas Price",
+    "status": "Status",
+    "legs": "Legs",
+    "block": "Block",
+    "slippage": "Slippage",
+    "executionTime": "Exec Time",
+    "pair": "Pair"
+  },
+  "stats": {
+    "totalExecutions": "Total Executions",
+    "contractCalls": "Contract Calls",
+    "directSwaps": "Direct Swaps",
+    "onchainBots": "On-Chain Bots",
+    "totalProfit": "Total Profit",
+    "totalGas": "Total Gas",
+    "successRate": "Success Rate",
+    "avgExecTime": "Avg Exec Time"
+  },
+  "legs": {
+    "title": "Swap Legs",
+    "dex": "DEX",
+    "pool": "Pool",
+    "tokenIn": "Token In",
+    "tokenOut": "Token Out",
+    "slippage": "Slippage",
+    "status": "Status"
+  },
+  "statuses": {
+    "success": "Success",
+    "failed": "Failed",
+    "pending": "Pending",
+    "reverted": "Reverted"
+  },
+  "noExecutions": "No executions yet. Trades will appear here when executed.",
+  "viewOnExplorer": "View on Explorer",
+  "viewContract": "View Contract"
+}

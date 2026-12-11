@@ -1,0 +1,106 @@
+{
+  "appName": "NeuroArb",
+  "loading": "Loading...",
+  "error": "Error",
+  "success": "Success",
+  "notFound": "Not Found",
+  "notFoundPage": {
+    "title": "Page Not Found",
+    "description": "The page you're looking for doesn't exist or has been moved to another dimension.",
+    "goToDashboard": "Go to Dashboard",
+    "goBack": "Go Back"
+  },
+  "type": "Type",
+  "discovered": "Discovered",
+  "expires": "Expires",
+  "expired": "Expired",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "edit": "Edit",
+  "confirm": "Confirm",
+  "back": "Back",
+  "next": "Next",
+  "search": "Search",
+  "filter": "Filter",
+  "refresh": "Refresh",
+  "viewAll": "View All",
+  "noData": "No data available",
+  "comingSoon": "Coming Soon",
+
+  "time": {
+    "now": "Just now",
+    "minutesAgo": "{{count}} min ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "thisWeek": "This Week",
+    "thisMonth": "This Month"
+  },
+
+  "status": {
+    "online": "Online",
+    "offline": "Offline",
+    "connecting": "Connecting",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "running": "Running",
+    "paused": "Paused",
+    "stopped": "Stopped"
+  },
+
+  "actions": {
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "start": "Start",
+    "restart": "Restart"
+  },
+
+  "notifications": {
+    "savedSuccessfully": "Saved successfully",
+    "errorOccurred": "An error occurred",
+    "connectionLost": "Connection lost",
+    "connectionRestored": "Connection restored"
+  },
+
+  "validation": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email address",
+    "minLength": "Minimum {{count}} characters",
+    "maxLength": "Maximum {{count}} characters",
+    "invalidNumber": "Invalid number",
+    "positiveNumber": "Must be a positive number"
+  },
+
+  "nav": {
+    "dashboard": "Dashboard",
+    "trades": "Trades",
+    "opportunities": "Opportunities",
+    "brain": "Neural Brain",
+    "monitor": "Monitor",
+    "balances": "Balances",
+    "wallets": "Wallets",
+    "prices": "Prices",
+    "analytics": "Analytics",
+    "settings": "Settings",
+    "executions": "Executions",
+    "liquidations": "Liquidations",
+    "logs": "Logs",
+    "contracts": "Contracts",
+    "sonic": "Sonic",
+    "help": "Help",
+    "documentation": "Documentation"
+  },
+
+  "botControl": {
+    "title": "Bot Control",
+    "emergencyStop": "Emergency Stop",
+    "emergencyStopWarning": "Warning!",
+    "emergencyStopDescription": "This action will immediately stop all active trades and processes. Open positions may be closed with a loss.",
+    "activeWorkers": "Active Workers",
+    "queuedTasks": "Queued Tasks",
+    "apiLatency": "API Latency"
+  }
+}

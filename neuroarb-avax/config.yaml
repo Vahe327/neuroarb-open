@@ -1,0 +1,47 @@
+# NeuroArb Avalanche (Rust) — Production Configuration
+# All values can be overridden via env vars (loaded from .env)
+
+chain:
+  chain_id: 43114
+  ws_rpc_url: "ws://localhost:9650/ext/bc/C/ws"       # Local AvalancheGo node
+  http_rpc_url: "http://localhost:9650/ext/bc/C/rpc"  # Local AvalancheGo node
+  block_time_ms: 2000
+
+executor:
+  contract_address: ""  # or AVALANCHE_FLASH_BOT_ADDRESS
+  wallet_private_key: ""  # Set via AVALANCHE_WALLET_PRIVATE_KEY env var from .env
+  min_profit_usd: 0.01
+  max_gas_gwei: 50
+  max_slippage_pct: "2.0"
+  phantom_profit_cap_usd: "10000"
+  max_hops: 4            # Go uses 4 for Avalanche
+  simulation_before_send: true
+
+flash:
+  # Balancer V2 Vault — 0% flash loan fee (primary source)
+  balancer_vault: "0xBA12222222228d8Ba445958a75a0704d566BF2C8"
+  # Aave V3 Pool — 0.05% flash loan fee (fallback)
+  aave_v3_pool: "0x794a61358D6845594F94dc1DB02A252b5b4814aD"
+
+redis:
+  url: "redis://127.0.0.1:6379/0"
+  key_prefix: "neuroarb:"       # Same prefix as Go backend
+  flush_interval_ms: 500
+
+clickhouse:
+  url: "http://localhost:8123"
+  database: "neuroarb"          # Same DB as Go backend
+  username: "default"
+  password: ""                  # Set via CLICKHOUSE_PASSWORD env var
+
+postgres:
+  host: "localhost"
+  port: 5432
+  user: "neuroarb"
+  password_env: "POSTGRES_PASSWORD"   # from .env
+  database: "neuroarb"
+  max_connections: 5
+
+api:
+  listen_addr: "0.0.0.0:8081"  # Port 8081 — separate from Go backend (8080)
+  ws_broadcast_buffer: 1000

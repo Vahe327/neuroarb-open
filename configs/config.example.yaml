@@ -1,0 +1,129 @@
+app:
+  name: neuroarb
+  environment: production  # production | development
+  log_level: info
+
+chains:
+  ton:
+    enabled: true
+    liteservers:
+      - host: "65.21.141.231:17728"
+        public_key: "BYSVpL7aPk0kU5CtlsIae/8mf2B/NrBi7DKmepcjX6Q="
+      - host: "65.21.141.231:30131"
+        public_key: "1hQuxTk6Lm4Yl1n3TwI+P9+mYs4CgKc/lMhzwHwuCjI="
+    wallet:
+      address: ""
+      encrypted_key_path: "./keys/ton.enc"
+    dex:
+      stonfi:
+        router_address: "EQB3ncyBUTjZUA5EnFKR5_EnOMI9V1tTEAAPaiU71gc4TiUt"
+        factory_address: "EQBfBvttPOG1_2p7xLDC0x71cPNPY3G8n8TCL7u6gfYr0dWD"
+      dedust:
+        vault_address: "EQDa4VOnTYlLvDJ0gZjNYm5PXfSmmtL6Vs6A_CZEtXCNICq_"
+        factory_address: "EQBfBnhJRTUiLLK_m6V1t7IlxkYuwhP4qJLbkJdPmImdX-r1"
+
+  bsc:
+    enabled: true
+    chain_id: 56
+    rpc:
+      primary: "wss://bsc-ws-node.nariox.org:443"
+      backup:
+        - "wss://bsc.publicnode.com"
+    wallet:
+      address: ""
+      encrypted_key_path: "./keys/bsc.enc"
+    dex:
+      pancakeswap:
+        router_v2: "0x10ED43C718714eb63d5aA57B78B54704E256024E"
+        factory_v2: "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73"
+      biswap:
+        router: "0x3a6d8cA21D1CF76F653A67577FA0D27453350dD8"
+        factory: "0x858E3312ed3A876947EA49d572A7C42DE08af7EE"
+
+  arbitrum:
+    enabled: true
+    chain_id: 42161
+    rpc:
+      primary: "wss://arb-mainnet.g.alchemy.com/v2/YOUR_KEY"
+      backup:
+        - "wss://arbitrum.publicnode.com"
+    wallet:
+      address: ""
+      encrypted_key_path: "./keys/arbitrum.enc"
+    dex:
+      uniswap:
+        router_v3: "0xE592427A0AEce92De3Edee1F18E0157C05861564"
+        factory_v3: "0x1F98431c8aD98523631AE4a59f267346ea31F984"
+        quoter_v3: "0xb27308f9F90D607463bb33eA1BeBb41C27CE5AB6"
+      sushiswap:
+        router: "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506"
+        factory: "0xc35DADB65012eC5796536bD9864eD8773aBc74C4"
+
+storage:
+  redis:
+    host: "localhost:6379"
+    password_env: REDIS_PASSWORD
+    db: 0
+    pool_size: 10
+  clickhouse:
+    host: "localhost:9000"
+    database: neuroarb
+    username: default
+    password_env: CLICKHOUSE_PASSWORD
+  sqlite:
+    path: "./data/neuroarb.db"
+
+trading:
+  mode: auto  # auto | alert | dry_run
+  base_assets:
+    ton: USDT
+    bsc: USDT
+    arbitrum: USDC
+  min_spread_percent: 1.0
+  min_liquidity_usd: 50000
+  max_slippage_percent: 1.0
+  min_profit_usd: 5.0
+  scan_interval: 500ms
+  execution_timeout: 30s
+
+risk:
+  max_trade_usd: 500
+  max_trade_percent: 10
+  daily_loss_limit_usd: 200
+  max_consecutive_losses: 5
+  cooldown_after_loss: 60s
+  max_exposure_percent: 50
+
+security:
+  honeypot_check: true
+  min_safety_score: 50
+  simulation_required: true
+  whitelist_only: false
+  cache_ttl: 1h
+
+notifications:
+  telegram:
+    enabled: true
+    bot_token_env: TELEGRAM_BOT_TOKEN
+    chat_id: ""
+    notify_on_trade: true
+    notify_on_error: true
+    daily_report_time: "20:00"
+
+api:
+  host: "0.0.0.0"
+  port: 8080
+  auth_token_env: API_AUTH_TOKEN
+  read_timeout: 30s
+  write_timeout: 30s
+  rate_limit:
+    requests_per_second: 10
+    burst: 20
+
+metrics:
+  enabled: true
+  port: 9090
+
+encryption:
+  key_env: ENCRYPTION_KEY
+  algorithm: AES-256-GCM

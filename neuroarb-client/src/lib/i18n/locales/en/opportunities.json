@@ -1,0 +1,74 @@
+{
+  "title": "Opportunities",
+  "subtitle": "Real-time arbitrage opportunities",
+
+  "live": "LIVE",
+  "scanning": "Scanning for opportunities...",
+
+  "card": {
+    "spread": "Spread",
+    "profit": "Est. Profit",
+    "liquidity": "Liquidity",
+    "gas": "Gas Cost",
+    "netProfit": "Net Profit",
+    "grossProfit": "Gross Profit",
+    "safetyScore": "Safety",
+    "expiresIn": "Expires in",
+    "expiresAt": "Expires",
+    "path": "Path",
+    "route": "Route",
+    "execute": "Execute",
+    "details": "Details",
+    "tradeAmount": "Amount",
+    "type": "Type",
+    "direct": "Direct",
+    "triangular": "Triangular",
+    "crossDex": "Cross-DEX",
+    "multiHop": "Multi-Hop",
+    "tokenAddress": "Address",
+    "dexRoute": "DEXes",
+    "collapse": "Collapse"
+  },
+
+  "filters": {
+    "minProfit": "Min Profit",
+    "minLiquidity": "Min Liquidity",
+    "chains": "Chains"
+  },
+
+  "safety": {
+    "safe": "Safe",
+    "caution": "Caution",
+    "risky": "Risky"
+  },
+
+  "history": {
+    "title": "Opportunity History",
+    "found": "Found",
+    "executed": "Executed",
+    "skipped": "Skipped",
+    "expired": "Expired"
+  },
+
+  "empty": {
+    "title": "No opportunities",
+    "description": "The system is scanning for arbitrage opportunities. They will appear here in real-time."
+  },
+
+  "scanner": {
+    "title": "Scanner Status",
+    "arbitragePairs": "Arbitrage Pairs",
+    "pools": "Pools",
+    "priceUpdates": "Price Updates",
+    "latency": "Latency",
+    "chains": "Chains",
+    "chainProgress": "Chain Progress",
+    "activeDexes": "Active DEXes",
+    "phase": {
+      "idle": "Idle",
+      "discovering": "Discovering",
+      "scanning": "Scanning",
+      "complete": "Complete"
+    }
+  }
+}

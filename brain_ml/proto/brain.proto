@@ -1,0 +1,474 @@
+syntax = "proto3";
+
+package brain;
+
+option go_package = "internal/brain/brainpb";
+
+// NEUROARB BRAIN ML — gRPC Protocol
+
+service BrainML {
+  rpc TrainOnOpportunity(OpportunityEvent) returns (TrainResponse);
+  rpc TrainOnTradeResult(TradeResultEvent) returns (TrainResponse);
+  rpc TrainOnSimulation(SimulationEvent) returns (TrainResponse);
+  rpc TrainBatch(TrainBatchRequest) returns (TrainResponse);
+
+  rpc EvaluateOpportunity(EvaluateRequest) returns (EvaluateResponse);
+  rpc PredictProfit(ProfitRequest) returns (ProfitResponse);
+  rpc IsPhantom(PhantomCheckRequest) returns (PhantomCheckResponse);
+  rpc AssessRisk(RiskRequest) returns (RiskResponse);
+  rpc GetBestTradingWindow(TradingWindowRequest) returns (TradingWindowResponse);
+
+  rpc GetChainRanking(ChainRankingRequest) returns (ChainRankingResponse);
+  rpc GetPhantomList(PhantomListRequest) returns (PhantomListResponse);
+  rpc GetRecommendations(RecommendationsRequest) returns (RecommendationsResponse);
+  rpc GetModelStats(ModelStatsRequest) returns (ModelStatsResponse);
+
+  rpc HealthCheck(HealthRequest) returns (HealthResponse);
+  rpc SaveModels(SaveRequest) returns (SaveResponse);
+  rpc LoadModels(LoadRequest) returns (LoadResponse);
+
+  // V2: DATA FEED
+  rpc FeedSwapData(FeedSwapRequest) returns (FeedSwapResponse);
+
+  // V2: ADVANCED QUERIES
+  rpc EvaluateOpportunityV2(EvaluateRequest) returns (EvaluateV2Response);
+  rpc GetPoolHealth(PoolHealthRequest) returns (PoolHealthResponse);
+  rpc GetFeeOptimization(FeeOptRequest) returns (FeeOptResponse);
+  rpc GetCognitionStats(CognitionStatsRequest) returns (CognitionStatsResponse);
+  rpc GetV2Stats(V2StatsRequest) returns (V2StatsResponse);
+
+  rpc CalculateFlashAmount(FlashAmountRequest) returns (FlashAmountResponse);
+}
+
+
+message OpportunityEvent {
+  string key = 1;
+  string chain = 2;
+  string type = 3;              // two_leg, triangular
+  repeated string tokens = 4;
+  repeated string dexes = 5;
+  string spread_pct = 6;        // decimal string
+  string estimated_profit_usd = 7;
+  string liquidity_usd = 8;
+  string gas_price_gwei = 9;
+  int64 timestamp_ms = 10;
+  int64 duration_ms = 11;
+  int32 detection_count = 12;
+  bool is_expired = 13;
+}
+
+message TradeResultEvent {
+  string opportunity_key = 1;
+  string chain = 2;
+  string type = 3;
+  repeated string tokens = 4;
+  repeated string dexes = 5;
+  bool success = 6;
+  string expected_profit_usd = 7;
+  string actual_profit_usd = 8;
+  string expected_slippage = 9;
+  string actual_slippage = 10;
+  string gas_used = 11;
+  string gas_price_gwei = 12;
+  int64 execution_time_ms = 13;
+  string failure_reason = 14;
+  int64 timestamp_ms = 15;
+  string spread_pct = 16;           // spread percent of opportunity
+  string liquidity_usd = 17;       // available liquidity in USD
+  string pool_reserve_usd = 18;    // pool total reserves in USD
+  string honeypot_result = 19;     // honeypot classification: honeypot_failed, honeypot_passed_but_revert, honeypot_passed_and_executed
+}
+
+message SimulationEvent {
+  string opportunity_key = 1;
+  string chain = 2;
+  repeated string tokens = 3;
+  repeated string dexes = 4;
+  bool would_succeed = 5;
+  string simulated_profit_usd = 6;
+  string simulated_slippage = 7;
+  string simulated_gas = 8;
+  string error_message = 9;
+  int64 timestamp_ms = 10;
+}
+
+message TrainBatchRequest {
+  repeated OpportunityEvent opportunities = 1;
+  repeated TradeResultEvent trades = 2;
+  repeated SimulationEvent simulations = 3;
+}
+
+message TrainResponse {
+  bool accepted = 1;
+  int32 buffer_size = 2;
+  int32 total_trained = 3;
+  string message = 4;
+}
+
+
+message EvaluateRequest {
+  string key = 1;
+  string chain = 2;
+  string type = 3;
+  repeated string tokens = 4;
+  repeated string dexes = 5;
+  string spread_pct = 6;
+  string estimated_profit_usd = 7;
+  string liquidity_usd = 8;
+  string gas_price_gwei = 9;
+  int64 hour_utc = 10;
+  int32 detection_count = 11;
+  int64 duration_ms = 12;
+}
+
+message EvaluateResponse {
+  bool should_execute = 1;
+  string confidence = 2;        // 0.0-1.0 decimal string
+  string predicted_profit_usd = 3;
+  string risk_score = 4;        // 0.0-1.0
+  string phantom_score = 5;
+  string chain_quality = 6;     // 0.0-1.0
+  string timing_score = 7;      // 0.0-1.0
+  string reason = 8;
+  repeated Factor factors = 9;
+}
+
+message Factor {
+  string name = 1;
+  string value = 2;
+  string weight = 3;
+  string contribution = 4;
+}
+
+message ProfitRequest {
+  string chain = 1;
+  string type = 2;
+  string spread_pct = 3;
+  string liquidity_usd = 4;
+  string gas_price_gwei = 5;
+  int64 hour_utc = 6;
+}
+
+message ProfitResponse {
+  string predicted_profit_usd = 1;
+  string confidence = 2;
+  string min_profit = 3;        // pessimistic
+  string max_profit = 4;        // optimistic
+}
+
+message PhantomCheckRequest {
+  string key = 1;
+  string chain = 2;
+  string spread_pct = 3;
+  int32 detection_count = 4;
+  int64 duration_ms = 5;
+  string liquidity_usd = 6;
+}
+
+message PhantomCheckResponse {
+  bool is_phantom = 1;
+  string phantom_probability = 2;  // 0.0-1.0
+  string reason = 3;
+}
+
+message RiskRequest {
+  string chain = 1;
+  string type = 2;
+  string amount_usd = 3;
+  string spread_pct = 4;
+  string liquidity_usd = 5;
+  string gas_price_gwei = 6;
+  repeated TokenSafety token_safety = 7;
+}
+
+message TokenSafety {
+  string address = 1;
+  int32 safety_score = 2;       // 0-100
+  bool is_honeypot = 3;
+  string buy_tax = 4;
+  string sell_tax = 5;
+}
+
+message RiskResponse {
+  string risk_score = 1;        // 0.0-1.0
+  string risk_level = 2;        // low, medium, high, critical
+  repeated string warnings = 3;
+  string max_safe_amount_usd = 4;
+}
+
+message TradingWindowRequest {
+  string chain = 1;
+  string type = 2;              // optional filter
+}
+
+message TradingWindowResponse {
+  repeated HourScore hours = 1;
+  int32 best_hour_utc = 2;
+  int32 worst_hour_utc = 3;
+  string current_quality = 4;
+}
+
+message HourScore {
+  int32 hour_utc = 1;
+  string quality = 2;           // 0.0-1.0
+  int32 opportunity_count = 3;
+  string avg_profit = 4;
+  string success_rate = 5;
+}
+
+
+message ChainRankingRequest {}
+
+message ChainRankingResponse {
+  repeated ChainStats chains = 1;
+}
+
+message ChainStats {
+  string chain = 1;
+  int64 total_opportunities = 2;
+  int64 real_opportunities = 3;
+  int64 phantom_opportunities = 4;
+  int64 total_trades = 5;
+  int64 successful_trades = 6;
+  string total_profit_usd = 7;
+  string avg_spread_pct = 8;
+  string avg_duration_sec = 9;
+  string success_rate = 10;
+  string quality_score = 11;
+  bool is_enabled = 12;
+  string disabled_reason = 13;
+  repeated int32 hourly_distribution = 14;
+}
+
+message PhantomListRequest {
+  int32 limit = 1;
+}
+
+message PhantomListResponse {
+  repeated PhantomEntry phantoms = 1;
+}
+
+message PhantomEntry {
+  string key = 1;
+  string chain = 2;
+  string tokens = 3;
+  string dexes = 4;
+  string avg_spread_pct = 5;
+  int32 detection_count = 6;
+  string duration_sec = 7;
+  string reason = 8;
+  int64 first_seen_ms = 9;
+  int64 last_seen_ms = 10;
+}
+
+message RecommendationsRequest {}
+
+message RecommendationsResponse {
+  repeated Recommendation recommendations = 1;
+}
+
+message Recommendation {
+  string type = 1;              // disable_chain, enable_chain, avoid_pair, focus_pair
+  string target = 2;            // chain name, pair key
+  string reason = 3;
+  string confidence = 4;
+  string impact = 5;            // estimated impact description
+}
+
+message ModelStatsRequest {}
+
+message ModelStatsResponse {
+  int64 total_training_samples = 1;
+  int64 total_predictions = 2;
+  string uptime_sec = 3;
+  int32 replay_buffer_size = 4;
+  int32 replay_buffer_capacity = 5;
+  repeated ModelInfo models = 6;
+  string cpu_usage_pct = 7;
+  string memory_mb = 8;
+  int64 last_train_ms = 9;
+  string avg_prediction_ms = 10;
+}
+
+message ModelInfo {
+  string name = 1;
+  string type = 2;              // mlp, lstm
+  int32 parameters = 3;
+  string accuracy = 4;
+  string loss = 5;
+  int64 train_count = 6;
+  int64 predict_count = 7;
+  string last_trained = 8;
+}
+
+
+message HealthRequest {}
+
+message HealthResponse {
+  bool healthy = 1;
+  string version = 2;
+  string uptime = 3;
+  int32 models_loaded = 4;
+  string status = 5;            // starting, ready, training, error
+}
+
+message SaveRequest {
+  string path = 1;              // optional, defaults to data/
+}
+
+message SaveResponse {
+  bool success = 1;
+  string message = 2;
+  int64 size_bytes = 3;
+}
+
+message LoadRequest {
+  string path = 1;
+}
+
+message LoadResponse {
+  bool success = 1;
+  string message = 2;
+  int32 models_loaded = 3;
+}
+
+// V2: DATA FEED
+
+message SwapData {
+  string chain = 1;
+  string pool_address = 2;
+  string dex = 3;
+  string token_a = 4;
+  string token_b = 5;
+  string amount_a = 6;
+  string amount_b = 7;
+  string reserve_a = 8;
+  string reserve_b = 9;
+  string price = 10;
+  string sender = 11;
+  string tx_hash = 12;
+  int64 block_number = 13;
+  int64 timestamp_ms = 14;
+  string gas_price_gwei = 15;
+  string gas_used = 16;
+  string spread_bps = 17;
+  string pair = 18;
+  string amount_in_usd = 19;        // USD value of amount_a
+  string native_token_price_usd = 20; // Price of chain's native token in USD
+}
+
+message FeedSwapRequest {
+  repeated SwapData swaps = 1;
+}
+
+message FeedSwapResponse {
+  int32 processed = 1;
+  int32 feature_store_size = 2;
+  string message = 3;
+}
+
+// V2: ADVANCED
+
+message EvaluateV2Response {
+  bool should_execute = 1;
+  string confidence = 2;
+  string predicted_profit_usd = 3;
+  string risk_score = 4;
+  string phantom_score = 5;
+  string chain_quality = 6;
+  string timing_score = 7;
+  string reason = 8;
+  repeated Factor factors = 9;
+  // V2 additions
+  string signal_quality = 10;
+  string pool_health_score = 11;
+  string bot_competition = 12;
+  string slippage_predicted_bps = 13;
+  string fee_optimized_gwei = 14;
+  string net_profit_usd = 15;
+  int32 pipeline_steps_passed = 16;
+  int32 pipeline_steps_total = 17;
+}
+
+message PoolHealthRequest {
+  string chain = 1;
+  string pool_address = 2;
+}
+
+message PoolHealthResponse {
+  string health_score = 1;
+  string category = 2;
+  repeated string warnings = 3;
+  int32 swap_count_1h = 4;
+  string volume_1h_usd = 5;
+  int32 unique_traders_1h = 6;
+  string bot_ratio = 7;
+}
+
+message FeeOptRequest {
+  string chain = 1;
+  string base_fee_gwei = 2;
+  string congestion_level = 3;
+  string gross_profit_usd = 4;
+}
+
+message FeeOptResponse {
+  string optimal_fee_gwei = 1;
+  string fee_multiplier = 2;
+  string estimated_gas_cost_usd = 3;
+  string net_profit_usd = 4;
+  bool is_profitable = 5;
+}
+
+message CognitionStatsRequest {}
+
+message CognitionStatsResponse {
+  int32 active_hypotheses = 1;
+  int32 confirmed_hypotheses = 2;
+  int32 rejected_hypotheses = 3;
+  int32 opinions_count = 4;
+  string total_missed_profit_usd = 5;
+  string worst_miss_usd = 6;
+  int32 what_if_queue_size = 7;
+  int32 curiosity_tasks_active = 8;
+  string meta_learner_status = 9;
+}
+
+message V2StatsRequest {}
+
+message V2StatsResponse {
+  int32 feature_store_size = 1;
+  int32 pools_tracked = 2;
+  int32 v2_models_count = 3;
+  int32 total_models = 4;
+  string memory_usage_mb = 5;
+  CognitionStatsResponse cognition = 6;
+  map<string, string> ensemble_stats = 7;
+  map<string, string> fee_stats = 8;
+  map<string, string> bot_detection_stats = 9;
+}
+
+// V3: FLASH LOAN SIZING
+
+message FlashAmountRequest {
+  string chain = 1;
+  string type = 2;                  // two_leg, triangular
+  string spread_pct = 3;
+  string liquidity_usd = 4;
+  string estimated_profit_usd = 5;
+  string gas_price_gwei = 6;
+  repeated string tokens = 7;
+  repeated string dexes = 8;
+  string pool_reserve_usd = 9;
+  string max_flash_usd = 10;
+  string min_flash_usd = 11;
+}
+
+message FlashAmountResponse {
+  string recommended_flash_usd = 1;
+  string confidence = 2;
+  string fraction_pct = 3;
+  string risk_score = 4;
+  string reasoning = 5;
+  bool use_flash_loan = 6;
+}

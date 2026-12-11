@@ -1,0 +1,720 @@
+#include "imports/stdlib.fc";
+
+const int op::start_route       = 0xaa01bb02;
+const int op::abort_route       = 0xcc03dd04;
+const int op::withdraw          = 0x3c4d5e6f;
+const int op::withdraw_jetton   = 0x4d5e6f7a;
+const int op::update_brain      = 0x5e6f7a8b;
+const int op::emergency_stop    = 0x6f7a8b9c;
+const int op::transfer_owner    = 0x7a8b9c0d;
+const int op::accept_owner      = 0x8b9c0d1e;
+const int op::update_addresses  = 0x9c0d1e2f;
+const int op::rescue_to_ton     = 0xdd0e1f2a;
+
+const int stonfi::swap          = 0x6664de2a;
+const int stonfi::pay_to        = 0x657b54f5;
+
+const int dedust::native_swap   = 0xea06185d;
+const int dedust::jetton_swap   = 0xe3a0d482;
+
+const int jetton::transfer      = 0x0f8a7ea5;
+const int jetton::transfer_notif = 0x7362d09c;
+const int jetton::excesses      = 0xd53276db;
+
+const int error::not_owner         = 100;
+const int error::not_authorized    = 101;
+const int error::route_active      = 102;
+const int error::no_active_route   = 103;
+const int error::insufficient_funds = 104;
+const int error::zero_amount       = 105;
+const int error::expired           = 106;
+const int error::invalid_dex       = 107;
+const int error::profit_too_low    = 108;
+const int error::too_many_hops     = 109;
+const int error::too_few_hops      = 110;
+const int error::not_pending_owner = 111;
+const int error::invalid_seqno     = 112;
+
+const int dex::stonfi_v2 = 1;
+const int dex::dedust    = 2;
+
+const int swap_type::ton_to_jetton     = 0;
+const int swap_type::jetton_to_ton     = 1;
+const int swap_type::jetton_to_jetton  = 2;
+
+const int GAS_STONFI_TON_SWAP     = 300000000;
+const int GAS_STONFI_FWD          = 240000000;
+const int GAS_STONFI_FWD_NOTIFY   = 200000000;
+const int GAS_DEDUST_NATIVE       = 250000000;
+const int GAS_DEDUST_JETTON_FWD   = 250000000;
+const int GAS_JETTON_TRANSFER     = 50000000;
+const int GAS_MIN_BALANCE         = 100000000;
+const int GAS_INTERNAL_CONTINUE   = 100000000;
+
+[int, cell] contract_balance() asm "BALANCE";
+
+(slice, slice, int, int, int, int, slice, slice, slice, cell) load_data() inline {
+    slice ds = get_data().begin_parse();
+    slice owner = ds~load_msg_addr();
+    slice brain = ds~load_msg_addr();
+    int trades = ds~load_uint(64);
+    int profit = ds~load_uint(128);
+    int failed = ds~load_uint(64);
+    int seqno = ds~load_uint(32);
+
+    cell addr_ref = ds~load_ref();
+    slice ar = addr_ref.begin_parse();
+    slice pton_wallet = ar~load_msg_addr();
+    slice dedust_vault = ar~load_msg_addr();
+    slice pending_owner = ar~load_msg_addr();
+
+    cell active_route = ds~load_dict();
+
+    return (owner, brain, trades, profit, failed, seqno,
+            pton_wallet, dedust_vault, pending_owner, active_route);
+}
+
+() save_data(slice owner, slice brain, int trades, int profit, int failed, int seqno,
+             slice pton_wallet, slice dedust_vault, slice pending_owner,
+             cell active_route) impure inline {
+    set_data(begin_cell()
+        .store_slice(owner)
+        .store_slice(brain)
+        .store_uint(trades, 64)
+        .store_uint(profit, 128)
+        .store_uint(failed, 64)
+        .store_uint(seqno, 32)
+        .store_ref(begin_cell()
+            .store_slice(pton_wallet)
+            .store_slice(dedust_vault)
+            .store_slice(pending_owner)
+            .end_cell()
+        )
+        .store_dict(active_route)
+        .end_cell()
+    );
+}
+
+cell pack_route_state(
+    int route_id, int current_step, int total_steps,
+    int start_amount, int current_amount, int min_profit,
+    int deadline, int route_started_at, int is_ton_start, int expects_ton, cell steps
+) inline {
+    return begin_cell()
+        .store_uint(route_id, 64)
+        .store_uint(current_step, 8)
+        .store_uint(total_steps, 8)
+        .store_uint(start_amount, 128)
+        .store_uint(current_amount, 128)
+        .store_uint(min_profit, 128)
+        .store_uint(deadline, 64)
+        .store_uint(route_started_at, 64)
+        .store_uint(is_ton_start, 1)
+        .store_uint(expects_ton, 1)
+        .store_ref(steps)
+        .end_cell();
+}
+
+(int, int, int, int, int, int, int, int, int, int, cell) unpack_route_state(cell state) inline {
+    slice s = state.begin_parse();
+    return (
+        s~load_uint(64),
+        s~load_uint(8),
+        s~load_uint(8),
+        s~load_uint(128),
+        s~load_uint(128),
+        s~load_uint(128),
+        s~load_uint(64),
+        s~load_uint(64),
+        s~load_uint(1),
+        s~load_uint(1),
+        s~load_ref()
+    );
+}
+
+(int, int, int, int, slice, slice, slice, cell) parse_step(cell step_cell) inline {
+    slice s = step_cell.begin_parse();
+    int dex_type = s~load_uint(8);
+    int swap_typ = s~load_uint(8);
+    int min_out = s~load_coins();
+    int pool_kind = s~load_uint(1);
+
+    cell addr_cell = s~load_ref();
+    slice as = addr_cell.begin_parse();
+    slice target_addr = as~load_msg_addr();
+    slice token_wallet = as~load_msg_addr();
+    slice extra_addr = as~load_msg_addr();
+
+    cell next = null();
+    if (s.slice_refs()) {
+        next = s~load_ref();
+    }
+    return (dex_type, swap_typ, min_out, pool_kind, target_addr, token_wallet, extra_addr, next);
+}
+
+() execute_step(
+    int dex_type, int swap_typ, int amount, int min_out, int pool_kind,
+    slice target_addr, slice token_wallet, slice extra_addr,
+    slice pton_wallet, slice dedust_vault, int deadline
+) impure inline {
+    cell msg = null();
+
+    if (dex_type == dex::stonfi_v2) {
+        if (swap_typ == swap_type::ton_to_jetton) {
+            cell additional_data = begin_cell()
+                .store_coins(min_out)
+                .store_slice(my_address())
+                .store_coins(GAS_STONFI_FWD_NOTIFY)
+                .store_uint(0, 1)
+                .store_coins(0)
+                .store_uint(0, 1)
+                .store_uint(0, 16)
+                .store_uint(0, 2)
+                .end_cell();
+
+            cell swap_body = begin_cell()
+                .store_uint(stonfi::swap, 32)
+                .store_slice(token_wallet)
+                .store_slice(my_address())
+                .store_slice(my_address())
+                .store_ref(additional_data)
+                .end_cell();
+
+            msg = begin_cell()
+                .store_uint(0x18, 6)
+                .store_slice(pton_wallet)
+                .store_coins(amount + GAS_STONFI_TON_SWAP)
+                .store_uint(1, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+                .store_ref(swap_body)
+                .end_cell();
+        } else {
+            cell additional_data = begin_cell()
+                .store_coins(min_out)
+                .store_slice(my_address())
+                .store_coins(GAS_STONFI_FWD_NOTIFY)
+                .store_uint(0, 1)
+                .store_coins(0)
+                .store_uint(0, 1)
+                .store_uint(0, 16)
+                .store_uint(0, 2)
+                .end_cell();
+
+            cell swap_payload = begin_cell()
+                .store_uint(stonfi::swap, 32)
+                .store_slice(extra_addr)
+                .store_slice(my_address())
+                .store_slice(my_address())
+                .store_ref(additional_data)
+                .end_cell();
+
+            cell transfer_body = begin_cell()
+                .store_uint(jetton::transfer, 32)
+                .store_uint(now(), 64)
+                .store_coins(amount)
+                .store_slice(target_addr)
+                .store_slice(my_address())
+                .store_uint(0, 1)
+                .store_coins(GAS_STONFI_FWD)
+                .store_uint(1, 1)
+                .store_ref(swap_payload)
+                .end_cell();
+
+            msg = begin_cell()
+                .store_uint(0x18, 6)
+                .store_slice(token_wallet)
+                .store_coins(GAS_STONFI_FWD + GAS_JETTON_TRANSFER)
+                .store_uint(1, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+                .store_ref(transfer_body)
+                .end_cell();
+        }
+    } elseif (dex_type == dex::dedust) {
+        if (swap_typ == swap_type::ton_to_jetton) {
+            cell swap_params = begin_cell()
+                .store_uint(deadline, 32)
+                .store_slice(my_address())
+                .store_uint(0, 2)
+                .store_uint(0, 1)
+                .store_uint(0, 1)
+                .end_cell();
+
+            cell swap_body = begin_cell()
+                .store_uint(dedust::native_swap, 32)
+                .store_uint(now(), 64)
+                .store_coins(amount)
+                .store_slice(target_addr)
+                .store_uint(pool_kind, 1)
+                .store_coins(min_out)
+                .store_uint(0, 1)
+                .store_ref(swap_params)
+                .end_cell();
+
+            msg = begin_cell()
+                .store_uint(0x18, 6)
+                .store_slice(dedust_vault)
+                .store_coins(amount + GAS_DEDUST_NATIVE)
+                .store_uint(1, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+                .store_ref(swap_body)
+                .end_cell();
+        } else {
+            cell swap_params = begin_cell()
+                .store_uint(deadline, 32)
+                .store_slice(my_address())
+                .store_uint(0, 2)
+                .store_uint(0, 1)
+                .store_uint(0, 1)
+                .end_cell();
+
+            cell swap_payload = begin_cell()
+                .store_uint(dedust::jetton_swap, 32)
+                .store_slice(extra_addr)
+                .store_uint(pool_kind, 1)
+                .store_coins(min_out)
+                .store_uint(0, 1)
+                .store_ref(swap_params)
+                .end_cell();
+
+            cell transfer_body = begin_cell()
+                .store_uint(jetton::transfer, 32)
+                .store_uint(now(), 64)
+                .store_coins(amount)
+                .store_slice(target_addr)
+                .store_slice(my_address())
+                .store_uint(0, 1)
+                .store_coins(GAS_DEDUST_JETTON_FWD)
+                .store_uint(1, 1)
+                .store_ref(swap_payload)
+                .end_cell();
+
+            msg = begin_cell()
+                .store_uint(0x18, 6)
+                .store_slice(token_wallet)
+                .store_coins(GAS_DEDUST_JETTON_FWD + GAS_JETTON_TRANSFER)
+                .store_uint(1, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+                .store_ref(transfer_body)
+                .end_cell();
+        }
+    }
+
+    send_raw_message(msg, 0);
+}
+
+() require_owner(slice sender, slice owner) impure inline {
+    throw_unless(error::not_owner, equal_slices(sender, owner));
+}
+
+() continue_route(
+    slice owner, slice brain, int trades, int profit, int failed, int seqno,
+    slice pton_wallet, slice dedust_vault, slice pending_owner,
+    int received_amount,
+    int route_id, int current_step, int total_steps,
+    int start_amount, int min_profit, int deadline, int route_started_at,
+    int is_ton_start, cell remaining_steps
+) impure inline {
+    if (now() > deadline) {
+        save_data(owner, brain, trades, profit, failed, seqno,
+                  pton_wallet, dedust_vault, pending_owner, null());
+        return ();
+    }
+
+    if (current_step >= total_steps) {
+        if (is_ton_start) {
+            if (received_amount > start_amount) {
+                int actual_profit = received_amount - start_amount;
+                if (actual_profit < min_profit) {
+                }
+
+                int new_profit = profit + actual_profit;
+                int max_uint128 = (1 << 128) - 1;
+                if (new_profit > max_uint128) {
+                    new_profit = max_uint128;
+                }
+                save_data(owner, brain, trades + 1, new_profit, failed, seqno,
+                          pton_wallet, dedust_vault, pending_owner, null());
+            } else {
+                save_data(owner, brain, trades + 1, profit, failed, seqno,
+                          pton_wallet, dedust_vault, pending_owner, null());
+            }
+        } else {
+            save_data(owner, brain, trades + 1, profit, failed, seqno,
+                      pton_wallet, dedust_vault, pending_owner, null());
+        }
+        return ();
+    }
+
+    if (cell_null?(remaining_steps)) {
+        save_data(owner, brain, trades, profit, failed, seqno,
+                  pton_wallet, dedust_vault, pending_owner, null());
+        return ();
+    }
+
+    (int dex_type, int swap_typ, int min_out, int pool_kind,
+     slice target_addr, slice token_wallet, slice extra_addr,
+     cell next_steps) = parse_step(remaining_steps);
+
+    int next_expects_ton = 0;
+    if (~ cell_null?(next_steps)) {
+        slice peek = next_steps.begin_parse();
+        peek~load_uint(8);
+        int next_swap_typ = peek~load_uint(8);
+        if (next_swap_typ == swap_type::ton_to_jetton) {
+            next_expects_ton = 1;
+        }
+    }
+
+    cell new_state = pack_route_state(
+        route_id,
+        current_step + 1,
+        total_steps,
+        start_amount,
+        received_amount,
+        min_profit,
+        deadline,
+        route_started_at,
+        is_ton_start,
+        next_expects_ton,
+        next_steps
+    );
+    save_data(owner, brain, trades, profit, failed, seqno,
+              pton_wallet, dedust_vault, pending_owner, new_state);
+
+    execute_step(dex_type, swap_typ, received_amount, min_out, pool_kind,
+                 target_addr, token_wallet, extra_addr,
+                 pton_wallet, dedust_vault, deadline);
+}
+
+() recv_internal(int my_balance, int msg_value, cell in_msg_full, slice in_msg_body) impure {
+    slice cs = in_msg_full.begin_parse();
+    int flags = cs~load_uint(4);
+
+    if (flags & 1) {
+        (slice owner, slice brain, int trades, int profit, int failed, int seqno,
+         slice pton_wallet, slice dedust_vault, slice pending_owner,
+         cell active_route) = load_data();
+
+        if (~ cell_null?(active_route)) {
+            save_data(owner, brain, trades, profit, failed + 1, seqno,
+                      pton_wallet, dedust_vault, pending_owner, null());
+        } else {
+            save_data(owner, brain, trades, profit, failed + 1, seqno,
+                      pton_wallet, dedust_vault, pending_owner, null());
+        }
+        return ();
+    }
+
+    if (in_msg_body.slice_empty?()) {
+        (slice owner, slice brain, int trades, int profit, int failed, int seqno,
+         slice pton_wallet, slice dedust_vault, slice pending_owner,
+         cell active_route) = load_data();
+
+        if (~ cell_null?(active_route)) {
+            (int route_id, int current_step, int total_steps,
+             int start_amount, int current_amount, int min_profit,
+             int deadline, int route_started_at, int is_ton_start, int expects_ton,
+             cell remaining_steps) = unpack_route_state(active_route);
+
+            if (now() > deadline) {
+                save_data(owner, brain, trades, profit, failed, seqno,
+                          pton_wallet, dedust_vault, pending_owner, null());
+                return ();
+            }
+
+            if (expects_ton & (msg_value > GAS_MIN_BALANCE)) {
+                continue_route(
+                    owner, brain, trades, profit, failed, seqno,
+                    pton_wallet, dedust_vault, pending_owner,
+                    msg_value,
+                    route_id, current_step, total_steps,
+                    start_amount, min_profit, deadline, route_started_at,
+                    is_ton_start, remaining_steps
+                );
+                return ();
+            }
+        }
+
+        return ();
+    }
+
+    slice sender = cs~load_msg_addr();
+    int op = in_msg_body~load_uint(32);
+    int query_id = in_msg_body~load_uint(64);
+
+    (slice owner, slice brain, int trades, int profit, int failed, int seqno,
+     slice pton_wallet, slice dedust_vault, slice pending_owner,
+     cell active_route) = load_data();
+
+    if (op == op::start_route) {
+        throw_unless(error::not_authorized,
+            equal_slices(sender, owner) | equal_slices(sender, brain));
+
+        throw_if(error::route_active, ~ cell_null?(active_route));
+
+        int msg_seqno = in_msg_body~load_uint(32);
+        throw_unless(error::invalid_seqno, msg_seqno == seqno);
+
+        int total_steps = in_msg_body~load_uint(8);
+        throw_if(error::too_many_hops, total_steps > 4);
+        throw_if(error::too_few_hops, total_steps < 2);
+
+        int start_amount = in_msg_body~load_coins();
+        int min_profit = in_msg_body~load_coins();
+        int deadline = in_msg_body~load_uint(64);
+        int is_ton_start = in_msg_body~load_uint(1);
+
+        throw_if(error::zero_amount, start_amount == 0);
+        throw_if(error::expired, now() > deadline);
+
+        cell steps = in_msg_body~load_ref();
+
+        (int dex_type, int swap_typ, int min_out, int pool_kind,
+         slice target_addr, slice token_wallet, slice extra_addr,
+         cell remaining_steps) = parse_step(steps);
+
+        int next_expects_ton = 0;
+        if (~ cell_null?(remaining_steps)) {
+            slice peek = remaining_steps.begin_parse();
+            peek~load_uint(8);
+            int next_swap_typ = peek~load_uint(8);
+            if (next_swap_typ == swap_type::ton_to_jetton) {
+                next_expects_ton = 1;
+            }
+        }
+
+        cell route_state = pack_route_state(
+            query_id,
+            1,
+            total_steps,
+            start_amount,
+            start_amount,
+            min_profit,
+            deadline,
+            now(),
+            is_ton_start,
+            next_expects_ton,
+            remaining_steps
+        );
+
+        save_data(owner, brain, trades, profit, failed, seqno + 1,
+                  pton_wallet, dedust_vault, pending_owner, route_state);
+
+        execute_step(dex_type, swap_typ, start_amount, min_out, pool_kind,
+                     target_addr, token_wallet, extra_addr,
+                     pton_wallet, dedust_vault, deadline);
+
+        return ();
+    }
+
+    if (op == jetton::transfer_notif) {
+        if (cell_null?(active_route)) { return (); }
+
+        int received_amount = in_msg_body~load_coins();
+        slice from_address = in_msg_body~load_msg_addr();
+
+        (int route_id, int current_step, int total_steps,
+         int start_amount, int current_amount, int min_profit,
+         int deadline, int route_started_at, int is_ton_start, int expects_ton,
+         cell remaining_steps) = unpack_route_state(active_route);
+
+        if (expects_ton) { return (); }
+        if (received_amount == 0) { return (); }
+
+        continue_route(
+            owner, brain, trades, profit, failed, seqno,
+            pton_wallet, dedust_vault, pending_owner,
+            received_amount,
+            route_id, current_step, total_steps,
+            start_amount, min_profit, deadline, route_started_at,
+            is_ton_start, remaining_steps
+        );
+
+        return ();
+    }
+
+    if (op == jetton::excesses) {
+        return ();
+    }
+
+    if (op == op::abort_route) {
+        throw_unless(error::not_authorized,
+            equal_slices(sender, owner) | equal_slices(sender, brain));
+
+        save_data(owner, brain, trades, profit, failed, seqno,
+                  pton_wallet, dedust_vault, pending_owner, null());
+        return ();
+    }
+
+    if (op == op::withdraw) {
+        require_owner(sender, owner);
+        int amount = in_msg_body~load_coins();
+        throw_if(error::insufficient_funds, my_balance - amount < GAS_MIN_BALANCE);
+
+        cell msg = begin_cell()
+            .store_uint(0x18, 6)
+            .store_slice(owner)
+            .store_coins(amount)
+            .store_uint(0, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+            .end_cell();
+        send_raw_message(msg, 0);
+        return ();
+    }
+
+    if (op == op::withdraw_jetton) {
+        require_owner(sender, owner);
+        int amount = in_msg_body~load_coins();
+        slice jetton_wallet = in_msg_body~load_msg_addr();
+
+        cell transfer_body = begin_cell()
+            .store_uint(jetton::transfer, 32)
+            .store_uint(query_id, 64)
+            .store_coins(amount)
+            .store_slice(owner)
+            .store_slice(owner)
+            .store_uint(0, 1)
+            .store_coins(0)
+            .store_uint(0, 1)
+            .end_cell();
+
+        cell msg = begin_cell()
+            .store_uint(0x18, 6)
+            .store_slice(jetton_wallet)
+            .store_coins(GAS_JETTON_TRANSFER)
+            .store_uint(1, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+            .store_ref(transfer_body)
+            .end_cell();
+        send_raw_message(msg, 0);
+        return ();
+    }
+
+    if (op == op::update_brain) {
+        require_owner(sender, owner);
+        slice new_brain = in_msg_body~load_msg_addr();
+        save_data(owner, new_brain, trades, profit, failed, seqno,
+                  pton_wallet, dedust_vault, pending_owner, active_route);
+        return ();
+    }
+
+    if (op == op::update_addresses) {
+        require_owner(sender, owner);
+        slice new_pton = in_msg_body~load_msg_addr();
+        slice new_dedust = in_msg_body~load_msg_addr();
+        save_data(owner, brain, trades, profit, failed, seqno,
+                  new_pton, new_dedust, pending_owner, active_route);
+        return ();
+    }
+
+    if (op == op::transfer_owner) {
+        require_owner(sender, owner);
+        slice new_owner = in_msg_body~load_msg_addr();
+        save_data(owner, brain, trades, profit, failed, seqno,
+                  pton_wallet, dedust_vault, new_owner, active_route);
+        return ();
+    }
+
+    if (op == op::accept_owner) {
+        throw_unless(error::not_pending_owner, equal_slices(sender, pending_owner));
+        slice no_pending = begin_cell().store_uint(0, 2).end_cell().begin_parse();
+        save_data(sender, brain, trades, profit, failed, seqno,
+                  pton_wallet, dedust_vault, no_pending, active_route);
+        return ();
+    }
+
+    if (op == op::emergency_stop) {
+        require_owner(sender, owner);
+
+        save_data(owner, brain, trades, profit, failed, seqno,
+                  pton_wallet, dedust_vault, pending_owner, null());
+
+        cell msg = begin_cell()
+            .store_uint(0x18, 6)
+            .store_slice(owner)
+            .store_coins(0)
+            .store_uint(0, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+            .end_cell();
+
+        send_raw_message(msg, 128);
+        return ();
+    }
+
+    if (op == op::rescue_to_ton) {
+        require_owner(sender, owner);
+
+        int send_amount = my_balance - GAS_MIN_BALANCE;
+        if (send_amount > 0) {
+            save_data(owner, brain, trades, profit, failed, seqno,
+                      pton_wallet, dedust_vault, pending_owner, null());
+
+            cell msg = begin_cell()
+                .store_uint(0x18, 6)
+                .store_slice(owner)
+                .store_coins(send_amount)
+                .store_uint(0, 1 + 4 + 4 + 64 + 32 + 1 + 1)
+                .end_cell();
+
+            send_raw_message(msg, 0);
+        }
+        return ();
+    }
+
+    return ();
+}
+
+(int, int, int, int) get_stats() method_id {
+    (_, _, int trades, int profit, int failed, int seqno, _, _, _, _) = load_data();
+    return (trades, profit, seqno, failed);
+}
+
+int has_active_route() method_id {
+    (_, _, _, _, _, _, _, _, _, cell route) = load_data();
+    return ~ cell_null?(route);
+}
+
+(int, int, int, int, int, int, int, int) get_route_state() method_id {
+    (_, _, _, _, _, _, _, _, _, cell route) = load_data();
+    if (cell_null?(route)) {
+        return (0, 0, 0, 0, 0, 0, 0, 0);
+    }
+    (int route_id, int current_step, int total_steps,
+     _, int current_amount, _, int deadline, int route_started_at,
+     int is_ton_start, int expects_ton, _) = unpack_route_state(route);
+    return (route_id, current_step, total_steps, current_amount,
+            is_ton_start, expects_ton, deadline, route_started_at);
+}
+
+int get_seqno() method_id {
+    (_, _, _, _, _, int seqno, _, _, _, _) = load_data();
+    return seqno;
+}
+
+slice get_owner() method_id {
+    (slice owner, _, _, _, _, _, _, _, _, _) = load_data();
+    return owner;
+}
+
+slice get_brain() method_id {
+    (_, slice brain, _, _, _, _, _, _, _, _) = load_data();
+    return brain;
+}
+
+slice get_pton_wallet() method_id {
+    (_, _, _, _, _, _, slice pton, _, _, _) = load_data();
+    return pton;
+}
+
+slice get_dedust_vault() method_id {
+    (_, _, _, _, _, _, _, slice vault, _, _) = load_data();
+    return vault;
+}
+
+slice get_pending_owner() method_id {
+    (_, _, _, _, _, _, _, _, slice pending, _) = load_data();
+    return pending;
+}
+
+int get_contract_balance() method_id {
+    [int bal, _] = contract_balance();
+    return bal;
+}
+
+int get_total_failed() method_id {
+    (_, _, _, _, int failed, _, _, _, _, _) = load_data();
+    return failed;
+}

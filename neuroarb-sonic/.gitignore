@@ -1,0 +1,6 @@
+target/
+*.log
+data/
+logs/
+.env
+.neuroarb-sonic.pid

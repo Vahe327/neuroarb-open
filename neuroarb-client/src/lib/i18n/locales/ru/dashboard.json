@@ -1,0 +1,54 @@
+{
+  "title": "Панель управления",
+  "welcome": "С возвращением",
+
+  "stats": {
+    "totalBalance": "Общий баланс",
+    "todayPnL": "P&L за сегодня",
+    "winRate": "Винрейт",
+    "tradesToday": "Сделок сегодня",
+    "activeOpportunities": "Активные возможности",
+    "avgProfit": "Средний профит"
+  },
+
+  "charts": {
+    "pnlChart": "График P&L",
+    "equityCurve": "Кривая капитала",
+    "chainDistribution": "Распределение по сетям",
+    "period": {
+      "day": "24Ч",
+      "week": "7Д",
+      "month": "30Д",
+      "year": "1Г",
+      "all": "Всё"
+    }
+  },
+
+  "recentTrades": {
+    "title": "Последние сделки",
+    "noTrades": "Пока нет сделок",
+    "viewAll": "Все сделки"
+  },
+
+  "activeOpportunities": {
+    "title": "Активные возможности",
+    "noOpportunities": "Нет доступных возможностей",
+    "live": "LIVE"
+  },
+
+  "systemStatus": {
+    "title": "Статус системы",
+    "uptime": "Время работы",
+    "lastTrade": "Последняя сделка",
+    "mode": "Режим",
+    "auto": "Авто-торговля",
+    "manual": "Ручной",
+    "dryRun": "Симуляция"
+  },
+
+  "chainBalances": {
+    "title": "Балансы по сетям",
+    "totalBalance": "Всего",
+    "chains": "Сети"
+  }
+}

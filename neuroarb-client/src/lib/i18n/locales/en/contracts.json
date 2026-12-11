@@ -1,0 +1,29 @@
+{
+  "title": "Smart Contracts",
+  "subtitle": "Deployed arbitrage and liquidation contracts",
+  "totalContracts": "Total Contracts",
+  "totalBalance": "Total Contract Balance",
+  "types": {
+    "arbitrage": "Arbitrage",
+    "liquidation": "Liquidation"
+  },
+  "card": {
+    "balance": "Balance",
+    "tokens": "Tokens",
+    "native": "Native",
+    "viewOnExplorer": "View on Explorer",
+    "copyAddress": "Copy Address",
+    "copied": "Copied!",
+    "noTokens": "No tokens",
+    "loading": "Loading balances..."
+  },
+  "filter": {
+    "all": "All",
+    "arbitrage": "Arbitrage",
+    "liquidation": "Liquidation"
+  },
+  "empty": {
+    "title": "No Contracts",
+    "description": "No deployed contracts found in configuration"
+  }
+}
